@@ -1,0 +1,33 @@
+MANDO PRO - archivos para imprimir (generados el 2026-11-23 desde el documento de Fusion "MAndo Pro", guardado)
+
+1_botones_ABXY_y_RB.3mf     A, B, X, Y + bumper RB: cuerpos en naranja (F3), letras en negro (F1)
+2_botones_flechas_y_LB.3mf  4 flechas + bumper LB: cuerpos en rojo (F4), simbolos en negro (F1)
+3_botones_centrales.3mf     SEL, HOM, STA: cuerpos negros (F1); simbolos: SEL naranja (F3), HOM blanco (F2), STA rojo (F4)
+4_tapa_y_base_superior.3mf  PLACA 1 (2026-11-29): TAPA + BASE_SUPERIOR, negras (F1), ambas de 22,5 mm de alto
+5_base_inferior.3mf         PLACA 2 (2026-11-29): BASE_INFERIOR, negra (F1), 32,1 mm de alto
+(_obsoleto/4_tapa_2026-11-23_pantalla_alta.3mf: TAPA vieja, de antes de bajar la pantalla: NO imprimir)
+
+Formato Bambu Studio: cada boton es UN objeto con varias partes y el filamento ya viene asignado por parte
+(F1 = negro, F2 = blanco, F3 = naranja, F4 = rojo, los 4 primeros del AMS). Si el laminador tiene otro orden de filamentos,
+cambiar el filamento de cada parte (clic derecho en la parte > filamento) o reordenar el AMS.
+
+Orientacion: ya viene puesta. Botones: cara de arriba (la del simbolo) contra la cama, pivote hacia arriba, sin soportes.
+Bumpers: DE LADO (apoyados sobre su base, como en Fusion): la cara delantera y las rampas de las esquinas quedan como paredes verticales; necesitan solo ~56 mm2 de soporte (techo de la horquilla) en vez de ~286 mm2 sobre la cara visible. Las letras quedan en pared vertical (mas cambios de color: la torre de purga sube ~6,6 mm).
+TAPA: cara exterior contra la cama, postes hacia arriba, SIN soportes (la bajada de la pantalla tiene ~370 mm2 a 27-40 grados
+  muy cerca de la cama: el borde de la bajada puede salir algo aspero; si se quiere perfecto, imprimir boca arriba con soportes debajo).
+BASE_SUPERIOR: como en el modelo (costura contra la cama, techo arriba), soporte en arbol (tree auto) en todas partes (casi todo es el
+  interior del techo; solo ~96 mm2 tocan la ranura del bumper, que el bumper tapa).
+BASE_INFERIOR: volteada (costura y lengueta contra la cama, fondo arriba), soporte en arbol en todas partes (~13500 mm2, todo interior)
+  y BORDE (brim) de 5 mm: apoya solo sobre la lengueta, un aro delgado. Revisar el ajuste con la BASE_SUPERIOR: el borde de la costura
+  queda 3 mm sobre la cama, apoyado en soporte.
+Ajustes recomendados (analisis en _analisis/PLAN_IMPRESION.md): compensacion de pie de elefante 0,15 mm (si no, los agujeros de la TAPA
+  salen chicos y los botones rozan); paredes 4 y relleno 100 % alrededor de postes y pilares de tornillo (las capas quedan en contra del
+  tornillo); los 2 agujeros de 3,4 de la salida USB-C quedan horizontales: repasar con broca de 3,5 si salen ovalados.
+Los 3MF traen el filamento (F1), los soportes y el borde ya puestos por pieza; si el laminador no los toma, ponerlos a mano.
+Los IDENT_ van al ras de la cajera (rebaje 0,8 mm): imprimirlos en el mismo trabajo y con el mismo alto de capa.
+Unidades: mm. Material pensado: PLA. Boquilla 0,4: los trazos de los simbolos miden >= 0,88 mm.
+
+Pendiente de confirmar al imprimir:
+ - Botones corregidos el 2026-11-24 con el pulsador REAL medido [M]: embolo Ø3,5, asoma 2,5 mm (2,3 apretado, recorrido 0,2). Del punto de contacto con el pulsador a la cara del dedo hay 16,15 mm en los 8 grandes (medida del boton que SI encajo; centrales 15,65 porque su cabeza es 0,5 mas baja). Alto total: grandes 17,65, centrales 17,1 (antes 19,1) y su punta es un ENCHUFE Ø3,8 x 1,5 mm de hondo que abraza el embolo (entrada conica Ø4,3). Cabeza Ø8,6 / Ø5,6; el resorte del pulsador mantiene el aro contra el techo de la tapa.
+   Pendiente de probar: el largo se dedujo de tu rebaje de 3,0 mm; si el boton queda holgado o aprieta, ajustar Z_FONDO en script_acople_v2.py.
+ - La TAPA no se reviso para decidir si necesita soportes (orejas, labio, postes): mirar la vista previa del laminador.

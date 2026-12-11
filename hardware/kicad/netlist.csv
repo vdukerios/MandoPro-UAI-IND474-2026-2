@@ -1,0 +1,99 @@
+Red,Componente,Pin,Funcion
++3V3,U1,36,3V3
++3V3,JS1,2,+5V (a 3V3)
++3V3,JS2,2,+5V (a 3V3)
++3V3,JA1,1,VDD
++3V3,DS1,2,VCC
++3V3,R1,1,terminal 1
++3V3,R2,1,terminal 1
++3V3,R3,1,terminal 1
++3V3,R4,1,terminal 1
+ADC_RDY,U1,12,GP9
+ADC_RDY,JA1,6,ALRT
+ADC_SCL,U1,10,GP7
+ADC_SCL,JA1,3,SCL
+ADC_SCL,R4,2,terminal 2
+ADC_SDA,U1,9,GP6
+ADC_SDA,JA1,4,SDA
+ADC_SDA,R3,2,terminal 2
+BTN_A,U1,1,GP0
+BTN_A,SW5,1,contacto (pad 1 arriba-izq)
+BTN_B,U1,4,GP2
+BTN_B,SW6,1,contacto (pad 1 arriba-izq)
+BTN_DOWN,U1,16,GP12
+BTN_DOWN,SW2,1,contacto (pad 1 arriba-izq)
+BTN_HOME,U1,11,GP8
+BTN_HOME,SW10,1,contacto (pad 1 arriba-izq)
+BTN_L3,U1,20,GP15
+BTN_L3,JS1,5,SW
+BTN_LB,U1,21,GP16
+BTN_LB,SW12,1,contacto (pad 1 arriba-izq)
+BTN_LEFT,U1,19,GP14
+BTN_LEFT,SW3,1,contacto (pad 1 arriba-izq)
+BTN_R3,U1,6,GP4
+BTN_R3,JS2,5,SW
+BTN_RB,U1,34,GP28
+BTN_RB,SW13,1,contacto (pad 1 arriba-izq)
+BTN_RIGHT,U1,15,GP11
+BTN_RIGHT,SW4,1,contacto (pad 1 arriba-izq)
+BTN_SELECT,U1,14,GP10
+BTN_SELECT,SW9,1,contacto (pad 1 arriba-izq)
+BTN_START,U1,7,GP5
+BTN_START,SW11,1,contacto (pad 1 arriba-izq)
+BTN_UP,U1,17,GP13
+BTN_UP,SW1,1,contacto (pad 1 arriba-izq)
+BTN_X,U1,2,GP1
+BTN_X,SW7,1,contacto (pad 1 arriba-izq)
+BTN_Y,U1,5,GP3
+BTN_Y,SW8,1,contacto (pad 1 arriba-izq)
+GND,U1,3,GND
+GND,U1,8,GND
+GND,U1,13,GND
+GND,U1,18,GND
+GND,U1,23,GND
+GND,U1,28,GND
+GND,U1,33,AGND
+GND,U1,38,GND
+GND,SW1,2,contacto (pad 2 abajo-der)
+GND,SW2,2,contacto (pad 2 abajo-der)
+GND,SW3,2,contacto (pad 2 abajo-der)
+GND,SW4,2,contacto (pad 2 abajo-der)
+GND,SW5,2,contacto (pad 2 abajo-der)
+GND,SW6,2,contacto (pad 2 abajo-der)
+GND,SW7,2,contacto (pad 2 abajo-der)
+GND,SW8,2,contacto (pad 2 abajo-der)
+GND,SW9,2,contacto (pad 2 abajo-der)
+GND,SW10,2,contacto (pad 2 abajo-der)
+GND,SW11,2,contacto (pad 2 abajo-der)
+GND,SW12,2,contacto (pad 2 abajo-der)
+GND,SW13,2,contacto (pad 2 abajo-der)
+GND,JS1,1,GND
+GND,JS2,1,GND
+GND,JA1,2,GND
+GND,JA1,5,ADDR
+GND,DS1,1,GND
+OLED_SCL,U1,27,GP21
+OLED_SCL,DS1,3,SCL
+OLED_SCL,R2,2,terminal 2
+OLED_SDA,U1,26,GP20
+OLED_SDA,DS1,4,SDA
+OLED_SDA,R1,2,terminal 2
+STK_L_X,JS1,3,VRx
+STK_L_X,JA1,7,A0
+STK_L_Y,JS1,4,VRy
+STK_L_Y,JA1,8,A1
+STK_R_X,JS2,3,VRx
+STK_R_X,JA1,9,A2
+STK_R_Y,JS2,4,VRy
+STK_R_Y,JA1,10,A3
+(sin conectar),U1,22,GP17
+(sin conectar),U1,24,GP18
+(sin conectar),U1,25,GP19
+(sin conectar),U1,29,GP22
+(sin conectar),U1,30,RUN
+(sin conectar),U1,31,GP26
+(sin conectar),U1,32,GP27
+(sin conectar),U1,35,ADC_VREF
+(sin conectar),U1,37,3V3_EN
+(sin conectar),U1,39,VSYS
+(sin conectar),U1,40,VBUS

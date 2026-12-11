@@ -1,0 +1,1493 @@
+diff --git a/CMakeLists.txt b/CMakeLists.txt
+index ac858de..08c9a20 100644
+--- a/CMakeLists.txt
++++ b/CMakeLists.txt
+@@ -256,6 +256,7 @@ src/display/ui/elements/GPSprite.cpp
+ src/display/ui/screens/ButtonLayoutScreen.cpp
+ src/display/ui/screens/ConfigScreen.cpp
+ src/display/ui/screens/MainMenuScreen.cpp
++src/display/ui/screens/MandoProScreen.cpp
+ src/display/ui/screens/PinViewerScreen.cpp
+ src/display/ui/screens/RestartScreen.cpp
+ src/display/ui/screens/StatsScreen.cpp
+diff --git a/headers/addons/i2canalog1115.h b/headers/addons/i2canalog1115.h
+index ba06d49..68295a5 100644
+--- a/headers/addons/i2canalog1115.h
++++ b/headers/addons/i2canalog1115.h
+@@ -111,6 +111,8 @@
+ // Analog ADS1115 Module Name
+ #define I2CAnalog1115Name "ADS1115I2CAnalog"
+ 
++#include "addons/stickshape.h"
++
+ // ADS1115 instance
+ typedef struct {
+   int32_t inner_deadzone[4];
+@@ -145,13 +147,16 @@ public:
+   virtual void reinit() {}
+   virtual std::string name() { return I2CAnalog1115Name; }
+ 
++  // Ultima lectura cruda por canal (la usa el menu: calibrar y ver en vivo)
++  static uint16_t rawPins[ADS1115_CHANNEL_COUNT];
++
+ private:
+   ADS1115Device *ads;
+   int channelHop;
+-  uint32_t uIntervalMS; // ADS1115 Interval
+-  uint32_t lastPoll;   // Turbo Timer
++  uint32_t lastPoll;
+   ADS1115_Instance instance;
+-  int16_t CalculateMagnitudeXY(uint16_t &channelX, uint16_t &channelY);
++  uint16_t out[4]; // lx, ly, rx, ry ya procesados
++  void shapeSticks(const AnalogADS1115Options &options);
+ };
+ 
+ #endif
+\ No newline at end of file
+diff --git a/headers/display/GPGFX_UI_screens.h b/headers/display/GPGFX_UI_screens.h
+index 4f4fdfd..b84dfa5 100644
+--- a/headers/display/GPGFX_UI_screens.h
++++ b/headers/display/GPGFX_UI_screens.h
+@@ -17,6 +17,7 @@ enum DisplayMode {
+ #include "ui/screens/ConfigScreen.h"
+ #include "ui/screens/DisplaySaverScreen.h"
+ #include "ui/screens/MainMenuScreen.h"
++#include "ui/screens/MandoProScreen.h"
+ #include "ui/screens/PinViewerScreen.h"
+ #include "ui/screens/RestartScreen.h"
+ #include "ui/screens/SplashScreen.h"
+diff --git a/headers/display/GPGFX_UI_types.h b/headers/display/GPGFX_UI_types.h
+index 4d2f96a..df7c03e 100644
+--- a/headers/display/GPGFX_UI_types.h
++++ b/headers/display/GPGFX_UI_types.h
+@@ -12,6 +12,9 @@ typedef struct MenuEntry {
+     std::function<int32_t()> currentValue;
+     std::function<void()> action;
+     int32_t optionValue = -1;
++    // Mando Pro: valor que se muestra a la derecha y se cambia con izquierda/derecha
++    std::function<std::string()> valueText = nullptr;
++    std::function<void(int8_t)> adjust = nullptr;
+ } MenuEntry;
+ 
+ typedef struct {
+diff --git a/headers/display/ui/screens/MainMenuScreen.h b/headers/display/ui/screens/MainMenuScreen.h
+index f80393c..a4babaf 100644
+--- a/headers/display/ui/screens/MainMenuScreen.h
++++ b/headers/display/ui/screens/MainMenuScreen.h
+@@ -6,11 +6,18 @@
+ #include "enums.pb.h"
+ #include "animationstation.h"
+ #include "eventmanager.h"
+-
+-#define INPUT_MODE_XINPUT_NAME "XInput"
+-#define INPUT_MODE_SWITCH_NAME "Nintendo Switch"
++#include "storagemanager.h"
++#include "GPRestartEvent.h"
++// De MandoProScreen.cpp (declaradas aca: los dos encabezados se incluyen mutuamente)
++class GPGFX;
++std::string mandoProProfileName(uint32_t profileNumber);
++void drawStickGauge(GPGFX* r, uint16_t cx, uint16_t cy, uint16_t radius, uint16_t x, uint16_t y, uint32_t innerPct);
++#include <cstring>
++
++#define INPUT_MODE_XINPUT_NAME "Xbox"
++#define INPUT_MODE_SWITCH_NAME "Switch"
+ #define INPUT_MODE_PS3_NAME "PS3"
+-#define INPUT_MODE_KEYBOARD_NAME "Keyboard"
++#define INPUT_MODE_KEYBOARD_NAME "Teclado"
+ #define INPUT_MODE_PS4_NAME "PS4"
+ #define INPUT_MODE_XBONE_NAME "Xbox One"
+ #define INPUT_MODE_MDMINI_NAME "Sega Genesis Mini"
+@@ -28,21 +35,21 @@
+ #define INPUT_MODE_SWITCH2_PRO_NAME "Nintendo Switch 2 Pro"
+ #define INPUT_MODE_CONFIG_NAME "Web Config"
+ 
+-#define SOCD_MODE_UP_PRIORITY_NAME "Up Priority"
+-#define SOCD_MODE_NEUTRAL_NAME "Neutral"
+-#define SOCD_MODE_SECOND_INPUT_PRIORITY_NAME "Last Win"
+-#define SOCD_MODE_FIRST_INPUT_PRIORITY_NAME "First Win"
+-#define SOCD_MODE_BYPASS_NAME "Off"
++#define SOCD_MODE_UP_PRIORITY_NAME "Arriba gana"
++#define SOCD_MODE_NEUTRAL_NAME "Neutro"
++#define SOCD_MODE_SECOND_INPUT_PRIORITY_NAME "Ultima gana"
++#define SOCD_MODE_FIRST_INPUT_PRIORITY_NAME "Primera gana"
++#define SOCD_MODE_BYPASS_NAME "Apagado"
+ #define SOCD_MODE_ADVANCED_1_NAME "SOCD-1"
+ #define SOCD_MODE_ADVANCED_2_NAME "SOCD-2"
+ #define SOCD_MODE_ADVANCED_3_NAME "SOCD-3"
+ #define SOCD_MODE_ADVANCED_4_NAME "SOCD-4"
+ 
+-#define DPAD_MODE_DIGITAL_NAME "D-Pad"
+-#define DPAD_MODE_LEFT_ANALOG_NAME "Left Analog"
+-#define DPAD_MODE_RIGHT_ANALOG_NAME "Right Analog"
++#define DPAD_MODE_DIGITAL_NAME "Cruceta"
++#define DPAD_MODE_LEFT_ANALOG_NAME "Stick izq."
++#define DPAD_MODE_RIGHT_ANALOG_NAME "Stick der."
+ 
+-#define MAIN_MENU_NAME "GP2040-CE Mini Menu"
++#define MAIN_MENU_NAME "Menu Mando Pro"
+ 
+ class MainMenuScreen : public GPScreen {
+     public:
+@@ -88,12 +95,17 @@ class MainMenuScreen : public GPScreen {
+         bool isPressed = false;
+         uint32_t checkDebounce = 0;
+         std::vector<MenuEntry>* currentMenu = nullptr;
+-        std::vector<MenuEntry>* previousMenu = nullptr;
++        // Mando Pro: niveles abiertos (para volver con B al nivel anterior)
++        struct MenuLevel { std::vector<MenuEntry>* menu; std::string title; uint16_t index; };
++        std::vector<MenuLevel> menuStack;
++        std::string currentTitle = MAIN_MENU_NAME;
++        void openSubmenu(std::vector<MenuEntry>* menu, const std::string& title);
++        void closeSubmenu();
+         uint16_t prevButtonState = 0;
+         uint8_t prevDpadState = 0;
+         Mask_t prevValues = 0;
+         GPMenu* gpMenu = nullptr;
+-        const uint8_t menuLineSize = 4;
++        const uint8_t menuLineSize = 6;
+ 
+         GpioAction eventAction = GpioAction::NONE;
+ 
+@@ -111,6 +123,38 @@ class MainMenuScreen : public GPScreen {
+         GamepadButtonMapping *mapMenuSelect = nullptr;
+         GamepadButtonMapping *mapMenuBack = nullptr;
+         GamepadButtonMapping *mapMenuToggle = nullptr;
++        Mask_t heldNav = 0;         // izquierda/derecha mantenidos: repetir
++        uint32_t heldSince = 0;
++        uint32_t lastRepeat = 0;
++
++        // Mando Pro: ajustes que se aplican al momento; copia para deshacer con "No"
++        AnalogADS1115Options savedSticks{};
++        uint32_t savedDebounce = 0;
++        bool liveChanged = false;
++        bool liveView = false;
++        bool calibrated[2] = {false, false};
++        void markChanged() { liveChanged = true; changeRequiresSave = true; }
++        void drawLiveView();
++        void drawStick(uint16_t cx, uint16_t cy, uint16_t r, uint16_t x, uint16_t y, uint32_t innerPct);
++        std::vector<MenuEntry> buildStickMenu(bool right);
++
++        // Etapa 2: botones (copia para deshacer con "No")
++        GpioMappings savedBase{};
++        ProfileOptions savedProfiles{};
++        DisplayOptions savedDisplay{};
++        uint32_t savedShotCount = 0;
++        bool restored = false;
++        std::vector<MenuEntry> buildRemapMenu();
++        void restoreButtons();
++
++        // Etapa 3: perfiles, pantalla, sistema
++        bool infoView = false;
++        bool confirmReset = false;
++        void rebuildProfilesMenu();
++        void copyProfileTo(uint8_t slot);
++        void drawInfoView();
++        void markReboot() { markChanged(); changeRequiresReboot = true; }
++        std::vector<MenuEntry> buildCopyMenu();
+ 
+         void saveOptions();
+         void resetOptions();
+@@ -125,6 +169,21 @@ class MainMenuScreen : public GPScreen {
+ 
+         // define any Input Mode entries to be excluded
+         #define INPUT_MODE_EXCLUDE_INPUT_MODE_CONFIG PP_PROBE
++        // Mando Pro: solo Xbox, Switch, PS3, PS4 y Teclado
++        #define INPUT_MODE_EXCLUDE_INPUT_MODE_XBONE PP_PROBE
++        #define INPUT_MODE_EXCLUDE_INPUT_MODE_MDMINI PP_PROBE
++        #define INPUT_MODE_EXCLUDE_INPUT_MODE_NEOGEO PP_PROBE
++        #define INPUT_MODE_EXCLUDE_INPUT_MODE_PCEMINI PP_PROBE
++        #define INPUT_MODE_EXCLUDE_INPUT_MODE_EGRET PP_PROBE
++        #define INPUT_MODE_EXCLUDE_INPUT_MODE_ASTRO PP_PROBE
++        #define INPUT_MODE_EXCLUDE_INPUT_MODE_PSCLASSIC PP_PROBE
++        #define INPUT_MODE_EXCLUDE_INPUT_MODE_XBOXORIGINAL PP_PROBE
++        #define INPUT_MODE_EXCLUDE_INPUT_MODE_PS5 PP_PROBE
++        #define INPUT_MODE_EXCLUDE_INPUT_MODE_GENERIC PP_PROBE
++        #define INPUT_MODE_EXCLUDE_INPUT_MODE_P5GENERAL PP_PROBE
++        #define INPUT_MODE_EXCLUDE_INPUT_MODE_SWITCH_PRO PP_PROBE
++        #define INPUT_MODE_EXCLUDE_INPUT_MODE_SINPUT PP_PROBE
++        #define INPUT_MODE_EXCLUDE_INPUT_MODE_SWITCH2_PRO PP_PROBE
+ 
+         #define INPUT_MODE_IS_EXCLUDED(name) PP_CHECK(INPUT_MODE_EXCLUDE_##name)
+ 
+@@ -170,28 +229,154 @@ class MainMenuScreen : public GPScreen {
+         bool updateFocus = false;
+ 
+         std::vector<MenuEntry> turboModeMenu = [this] { return std::vector<MenuEntry>{
+-            {"Off",        NULL, nullptr,        std::bind(&MainMenuScreen::currentTurboMode, this), std::bind(&MainMenuScreen::selectTurboMode, this), 0},
+-            {"On",         NULL, nullptr,        std::bind(&MainMenuScreen::currentTurboMode, this), std::bind(&MainMenuScreen::selectTurboMode, this), 1},
++            {"No",         NULL, nullptr,        std::bind(&MainMenuScreen::currentTurboMode, this), std::bind(&MainMenuScreen::selectTurboMode, this), 0},
++            {"Si",         NULL, nullptr,        std::bind(&MainMenuScreen::currentTurboMode, this), std::bind(&MainMenuScreen::selectTurboMode, this), 1},
+         }; }();
+         bool prevTurbo = false;
+         bool updateTurbo = false;
+ 
+         std::vector<MenuEntry> saveMenu = [this] { return std::vector<MenuEntry>{
+-            {"Save & Exit",NULL, nullptr,        std::bind(&MainMenuScreen::modeValue, this), std::bind(&MainMenuScreen::saveAndExit, this), 1},
+-            {"Exit",       NULL, nullptr,        std::bind(&MainMenuScreen::modeValue, this), std::bind(&MainMenuScreen::exitOnly, this), 0},
++            {"Guardar y salir",NULL, nullptr,    std::bind(&MainMenuScreen::modeValue, this), std::bind(&MainMenuScreen::saveAndExit, this), 1},
++            {"Salir",      NULL, nullptr,        std::bind(&MainMenuScreen::modeValue, this), std::bind(&MainMenuScreen::exitOnly, this), 0},
++        }; }();
++
++        std::vector<MenuEntry> leftStickMenu = buildStickMenu(false);
++        std::vector<MenuEntry> rightStickMenu = buildStickMenu(true);
++
++        std::vector<MenuEntry> sticksMenu = [this] { return std::vector<MenuEntry>{
++            {"Izquierdo",  NULL, &leftStickMenu,  [this] { return modeValue(); }, nullptr},
++            {"Derecho",    NULL, &rightStickMenu, [this] { return modeValue(); }, nullptr},
++            {"Ver en vivo",NULL, nullptr,         [this] { return modeValue(); }, [this] { liveView = true; }},
++        }; }();
++
++        std::vector<MenuEntry> latencyMenu = [this] { return std::vector<MenuEntry>{
++            {"Rebote btn", NULL, nullptr, [this] { return modeValue(); }, nullptr, -1,
++                [] { return std::to_string(Storage::getInstance().getGamepadOptions().debounceDelay) + " ms"; },
++                [this](int8_t d) {
++                    uint32_t& v = Storage::getInstance().getGamepadOptions().debounceDelay;
++                    int32_t n = (int32_t)v + d;
++                    v = n < 0 ? 0 : (n > 20 ? 20 : n);
++                    markChanged();
++                }},
++            // Cada eje se refresca cada 4 lecturas (un canal por vez)
++            {"Sticks cada", NULL, nullptr, [this] { return modeValue(); }, nullptr, -1,
++                [] { return std::to_string(4 * Storage::getInstance().getAddonOptions().analogADS1115Options.pollIntervalMs) + " ms"; },
++                [this](int8_t d) {
++                    static const uint32_t steps[] = {8, 5, 3};
++                    uint32_t& v = Storage::getInstance().getAddonOptions().analogADS1115Options.pollIntervalMs;
++                    int i = 0;
++                    while (i < 2 && steps[i] != v) i++;
++                    i = (d > 0) ? (i < 2 ? i + 1 : 2) : (i > 0 ? i - 1 : 0);
++                    v = steps[i];
++                    markChanged();
++                }},
++        }; }();
++
++        std::vector<MenuEntry> remapMenu = buildRemapMenu();
++
++        std::vector<MenuEntry> buttonsMenu = [this] { return std::vector<MenuEntry>{
++            {"Reasignar",  NULL, &remapMenu,     [this] { return modeValue(); }, nullptr},
++            {"Turbo",      NULL, &turboModeMenu, [this] { return modeValue(); }, nullptr, -1,
++                [this] { return std::string(updateTurbo ? "Si" : "No"); }},
++            {"Turbo vel.", NULL, nullptr,        [this] { return modeValue(); }, nullptr, -1,
++                [] { return std::to_string(Storage::getInstance().getAddonOptions().turboOptions.shotCount) + "/s"; },
++                [this](int8_t d) {
++                    uint32_t& v = Storage::getInstance().getAddonOptions().turboOptions.shotCount;
++                    int32_t n = (int32_t)v + d;
++                    v = n < 2 ? 2 : (n > 30 ? 30 : n);
++                    markChanged();
++                }},
++            {"Cruceta como", NULL, &dpadModeMenu, [this] { return modeValue(); }, nullptr},
++            {"Opuestas",   NULL, &socdModeMenu,  [this] { return modeValue(); }, nullptr},
++            {"Restaurar",  NULL, nullptr,        [this] { return modeValue(); }, [this] { restoreButtons(); }, -1,
++                [this] { return std::string(restored ? "listo" : ""); }},
+         }; }();
+-        
++
++        std::vector<MenuEntry> copyMenu = buildCopyMenu();
++
++        std::vector<MenuEntry> profileMenu = [this] { return std::vector<MenuEntry>{
++            {"Usar",       NULL, &profilesMenu, [this] { return modeValue(); }, nullptr, -1,
++                [this] { return mandoProProfileName(updateProfile); }},
++            {"Copiar a",   NULL, &copyMenu,     [this] { return modeValue(); }, nullptr},
++            // Nombre del perfil elegido en "Usar", desde una lista fija
++            {"Nombre",     NULL, nullptr,       [this] { return modeValue(); }, nullptr, -1,
++                [this] { return mandoProProfileName(updateProfile); },
++                [this](int8_t d) {
++                    static const char* names[] = {"", "Shooter", "Pelea", "Carreras", "Deportes",
++                                                  "Plataformas", "Retro", "Aventura", "Estrategia", "Simulador"};
++                    const int count = sizeof(names) / sizeof(names[0]);
++                    Storage& s = Storage::getInstance();
++                    char* label = updateProfile <= 1 ? s.getGpioMappings().profileLabel
++                                                     : s.getProfileOptions().gpioMappingsSets[updateProfile - 2].profileLabel;
++                    int i = 0;
++                    while (i < count && strcmp(label, names[i]) != 0) i++;
++                    i = (i == count) ? 0 : (i + count + d) % count;
++                    strncpy(label, names[i], 16);
++                    label[16] = '\0';
++                    rebuildProfilesMenu();
++                    markChanged();
++                }},
++        }; }();
++
++        std::vector<MenuEntry> displayMenu = [this] { return std::vector<MenuEntry>{
++            {"Brillo",     NULL, nullptr, [this] { return modeValue(); }, nullptr, -1,
++                [] { return std::to_string((Storage::getInstance().getDisplayOptions().contrast * 100 + 127) / 255) + "%"; },
++                [this](int8_t d) {
++                    uint32_t& v = Storage::getInstance().getDisplayOptions().contrast;
++                    int32_t n = (int32_t)v + d * 32;
++                    v = n < 31 ? 31 : (n > 255 ? 255 : n);
++                    markReboot();
++                }},
++            {"Girar",      NULL, nullptr, [this] { return modeValue(); }, nullptr, -1,
++                [] { return std::string(Storage::getInstance().getDisplayOptions().flip == 3 ? "180 grados" : "Normal"); },
++                [this](int8_t) {
++                    int32_t& f = Storage::getInstance().getDisplayOptions().flip;
++                    f = (f == 3) ? 0 : 3;
++                    markReboot();
++                }},
++            {"Apagar tras", NULL, nullptr, [this] { return modeValue(); }, nullptr, -1,
++                [] {
++                    int32_t m = Storage::getInstance().getDisplayOptions().displaySaverTimeout;
++                    return m == 0 ? std::string("Nunca") : std::to_string(m) + " min";
++                },
++                [this](int8_t d) {
++                    static const int32_t steps[] = {0, 1, 2, 5, 10, 30};
++                    int32_t& v = Storage::getInstance().getDisplayOptions().displaySaverTimeout;
++                    int i = 0;
++                    while (i < 5 && steps[i] != v) i++;
++                    i = (d > 0) ? (i < 5 ? i + 1 : 5) : (i > 0 ? i - 1 : 0);
++                    v = steps[i];
++                    markReboot();
++                }},
++        }; }();
++
++        std::vector<MenuEntry> systemMenu = [this] { return std::vector<MenuEntry>{
++            {"Info",       NULL, nullptr, [this] { return modeValue(); }, [this] { infoView = true; }},
++            {"Modo carga", NULL, nullptr, [this] { return modeValue(); },
++                [] { EventManager::getInstance().triggerEvent(new GPRestartEvent(System::BootMode::USB)); }},
++            {"Modo web",   NULL, nullptr, [this] { return modeValue(); },
++                [] { EventManager::getInstance().triggerEvent(new GPRestartEvent(System::BootMode::WEBCONFIG)); }},
++            // Borra todo: pide apretar dos veces
++            {"Restaurar",  NULL, nullptr, [this] { return modeValue(); },
++                [this] {
++                    if (confirmReset) getGamepad()->factoryResetPending = true;
++                    confirmReset = true;
++                }, -1,
++                [this] { return std::string(confirmReset ? "otra vez" : "fabrica"); }},
++        }; }();
++
+         std::vector<MenuEntry> mainMenu = [this] { return std::vector<MenuEntry>{
+-            {"Input Mode", NULL, &inputModeMenu, [this] { return modeValue(); }, [this] { testMenu(); }},
+-            {"D-Pad Mode", NULL, &dpadModeMenu,  [this] { return modeValue(); }, [this] { testMenu(); }},
+-            {"SOCD Mode",  NULL, &socdModeMenu,  [this] { return modeValue(); }, [this] { testMenu(); }},
+-            {"Profile",    NULL, &profilesMenu,  [this] { return modeValue(); }, [this] { testMenu(); }},
+-            /*{"Focus Mode", NULL, &focusModeMenu, [this] { return modeValue(); }, [this] { testMenu(); }},*/
+-            {"Turbo",      NULL, &turboModeMenu, [this] { return modeValue(); }, [this] { testMenu(); }},
+-            {"Exit",       NULL, &saveMenu,      [this] { return modeValue(); }, [this] { testMenu(); }},
++            {"Sticks",     NULL, &sticksMenu,    [this] { return modeValue(); }, [this] { testMenu(); }},
++            {"Botones",    NULL, &buttonsMenu,   [this] { return modeValue(); }, [this] { testMenu(); }},
++            {"Latencia",   NULL, &latencyMenu,   [this] { return modeValue(); }, [this] { testMenu(); }},
++            {"Perfil",     NULL, &profileMenu,   [this] { return modeValue(); }, [this] { testMenu(); }},
++            {"Modo",       NULL, &inputModeMenu, [this] { return modeValue(); }, [this] { testMenu(); }},
++            {"Pantalla",   NULL, &displayMenu,   [this] { return modeValue(); }, [this] { testMenu(); }},
++            {"Sistema",    NULL, &systemMenu,    [this] { return modeValue(); }, [this] { testMenu(); }},
++            {"Salir",      NULL, &saveMenu,      [this] { return modeValue(); }, [this] { testMenu(); }},
+         }; }();
+ 
+-        
++
+ };
+ 
+ #endif
+\ No newline at end of file
+diff --git a/headers/gamepad.h b/headers/gamepad.h
+index 65b7e22..7947689 100644
+--- a/headers/gamepad.h
++++ b/headers/gamepad.h
+@@ -41,6 +41,13 @@ public:
+ 
+ 	void hotkey();
+ 	void clearState();
++
++	// Mando Pro: con el menu en pantalla abierto no se envian botones ni sticks al PC
++	volatile bool menuOpen = false;
++	// Mando Pro: el menu cambio la funcion de algun boton; el nucleo 0 rearma los mapeos
++	volatile bool remapPending = false;
++	// Mando Pro: "Restaurar de fabrica" desde el menu (se hace en el nucleo 0, que es el que graba)
++	volatile bool factoryResetPending = false;
+ 	void clearRumbleState();
+ 
+ 	/**
+diff --git a/headers/gp2040.h b/headers/gp2040.h
+index a261dbe..9f094a4 100644
+--- a/headers/gp2040.h
++++ b/headers/gp2040.h
+@@ -21,6 +21,7 @@
+ #include "pico/types.h"
+ 
+ class HETriggerAddon;
++class I2CAnalog1115Input;
+ 
+ class GP2040 {
+ public:
+@@ -32,6 +33,7 @@ private:
+     Gamepad snapshot;
+     AddonManager addons;
+     HETriggerAddon* heTriggerAddon = nullptr;
++    I2CAnalog1115Input* analog1115Input = nullptr;
+     // GPIO debouncer
+     void debounceGpioGetAll();
+     Mask_t buttonGpios;
+diff --git a/proto/config.proto b/proto/config.proto
+index b05d0ba..d552c78 100644
+--- a/proto/config.proto
++++ b/proto/config.proto
+@@ -566,6 +566,17 @@ message AnalogADS1115Options
+     optional uint32 lyChannel = 20;
+     optional uint32 rxChannel = 21;
+     optional uint32 ryChannel = 22;
++
++    // Mando Pro (menu en pantalla)
++    optional uint32 leftStickOuter = 23;
++    optional uint32 rightStickOuter = 24;
++    optional uint32 leftStickCurve = 25;
++    optional uint32 rightStickCurve = 26;
++    optional uint32 channel0Center = 27;
++    optional uint32 channel1Center = 28;
++    optional uint32 channel2Center = 29;
++    optional uint32 channel3Center = 30;
++    optional uint32 pollIntervalMs = 31;
+ }
+ 
+ message AnalogADS1219Options
+diff --git a/src/addons/display.cpp b/src/addons/display.cpp
+index 46e51e4..00ee3c9 100644
+--- a/src/addons/display.cpp
++++ b/src/addons/display.cpp
+@@ -64,7 +64,8 @@ void DisplayAddon::setup() {
+     // Setup GPGFX
+     gpDisplay->init(gpOptions);
+ 
+-    displaySaverTimer = options.displaySaverTimeout;
++    // El configurador web lo guarda en minutos; el contador va en milisegundos
++    displaySaverTimer = options.displaySaverTimeout * 60000;
+     displaySaverTimeout = displaySaverTimer;
+     configMode = DriverManager::getInstance().isConfigMode();
+     turnOffWhenSuspended = options.turnOffWhenSuspended;
+@@ -110,7 +111,7 @@ bool DisplayAddon::updateDisplayScreen() {
+             gpScreen = new MainMenuScreen(gpDisplay);
+             break;
+         case BUTTONS:
+-            gpScreen = new ButtonLayoutScreen(gpDisplay);
++            gpScreen = new MandoProScreen(gpDisplay); // Mando Pro: reemplaza la de botones tipo arcade
+             break;
+         case PIN_VIEWER:
+             gpScreen = new PinViewerScreen(gpDisplay);
+@@ -261,7 +262,8 @@ void DisplayAddon::handleMenuNavigation(GPEvent* e) {
+         if (currDisplayMode == BUTTONS) {
+             nextDisplayMode = MAIN_MENU;
+         } else if (currDisplayMode == MAIN_MENU) {
+-            nextDisplayMode = BUTTONS;
++            // Mando Pro: el menu decide al cerrar (pregunta si guardar)
++            ((MainMenuScreen*)gpScreen)->updateEventMenuNavigation(GpioAction::MENU_NAVIGATION_TOGGLE);
+         }
+     } else if (currDisplayMode == MAIN_MENU) {
+         ((MainMenuScreen*)gpScreen)->updateEventMenuNavigation(((GPMenuNavigateEvent*)e)->menuAction);
+diff --git a/src/addons/i2canalog1115.cpp b/src/addons/i2canalog1115.cpp
+index e038b65..2609c28 100644
+--- a/src/addons/i2canalog1115.cpp
++++ b/src/addons/i2canalog1115.cpp
+@@ -39,15 +39,15 @@ bool I2CAnalog1115Input::available() {
+   }
+   return false;
+ }
++uint16_t I2CAnalog1115Input::rawPins[ADS1115_CHANNEL_COUNT] = {
++    GAMEPAD_JOYSTICK_MID, GAMEPAD_JOYSTICK_MID, GAMEPAD_JOYSTICK_MID, GAMEPAD_JOYSTICK_MID};
+ 
+ void I2CAnalog1115Input::setup() {
+   const AnalogADS1115Options &options =
+       Storage::getInstance().getAddonOptions().analogADS1115Options;
+ 
+   channelHop = 0;
+-
+-  uIntervalMS = 8;
+-  lastPoll = getMillis() - uIntervalMS;
++  lastPoll = getMillis();
+ 
+   // Init our ADS1115 library
+   ads->resetConfig();
+@@ -56,53 +56,29 @@ void I2CAnalog1115Input::setup() {
+   ads->setGain(ads1115Gain_t::ONE);                  // Set gain to 1
+   ads->setDataRate(ANALOG1115_MAX_DATA_RATE);
+   ads->start(); // start command (no effect when in continuous mode)
+-                //
+ 
+-  // Setup options
+   instance.channel_enable = options.channel_enabled;
+-  instance.inner_deadzone_enable = options.channel_inner_deadzone_enabled;
+-  instance.outer_deadzone_enable = options.channel_outer_deadzone_enabled;
+-
+-  instance.invert = options.invert_enabled;
+-  instance.autoCalibrate = options.autoCalibrate;
+-  instance.lxChannel = options.lxChannel;
+-  instance.lyChannel = options.lyChannel;
+-  instance.rxChannel = options.rxChannel;
+-  instance.ryChannel = options.ryChannel;
+-
+-  instance.inner_deadzone[0] = options.channel0InnerDeadzone * (1 << 16) / 100;
+-  instance.outer_deadzone[0] = options.channel0OuterDeadzone * (1 << 16) / 100;
+-  instance.inner_deadzone[1] = options.channel1InnerDeadzone * (1 << 16) / 100;
+-  instance.outer_deadzone[1] = options.channel1OuterDeadzone * (1 << 16) / 100;
+-  instance.inner_deadzone[2] = options.channel2InnerDeadzone * (1 << 16) / 100;
+-  instance.outer_deadzone[2] = options.channel2OuterDeadzone * (1 << 16) / 100;
+-  instance.inner_deadzone[3] = options.channel3InnerDeadzone * (1 << 16) / 100;
+-  instance.outer_deadzone[3] = options.channel3OuterDeadzone * (1 << 16) / 100;
+-
+-  instance.LStickDeadzoneEnable = options.left_stick_deadzone_enabled;
+-  instance.RStickDeadzoneEnable = options.right_stick_deadzone_enabled;
+-  instance.l_stick_deadzone = options.leftStickDeadzone * (1 << 16) / 100;
+-  instance.r_stick_deadzone = options.rightStickDeadzone * (1 << 16) / 100;
+-
+-  // initialize default
+   for (int i = 0; i < ADS1115_CHANNEL_COUNT; i++) {
+     instance.pins[i] = GAMEPAD_JOYSTICK_MID;
++    out[i] = GAMEPAD_JOYSTICK_MID;
+   }
+ }
+ 
+ void I2CAnalog1115Input::process() {
+-  if (getMillis() - lastPoll > uIntervalMS) {
+-    // if (ads->getConfig() & 0x8000) { // This definitely would not work
+-    float result;
+-    uint16_t readValue;
++  // Mando Pro: los ajustes se leen en cada muestra para que el menu en pantalla
++  // los aplique al momento, sin reiniciar.
++  const AnalogADS1115Options &options =
++      Storage::getInstance().getAddonOptions().analogADS1115Options;
++  // Bajo ~2,5 ms se puede leer el canal anterior (no se usa "dato listo"); ver DECISIONES.md.
++  uint32_t interval = options.pollIntervalMs < 3 ? 3 : options.pollIntervalMs;
+ 
++  if (getMillis() - lastPoll >= interval) {
+     // TODO add ALERT/RDY Pin functionality
+-    readValue = ads->readConversionResult();
+-    result = (int16_t)readValue * ADS1115_3_3V_REMAP_FACTOR;
+-    // result = (result > 0xFFFF) ? 0xFFFF : result;
+-    result = (float)std::clamp((uint32_t)result, (uint32_t)GAMEPAD_JOYSTICK_MIN, (uint32_t)GAMEPAD_JOYSTICK_MAX);
+-
++    uint16_t readValue = ads->readConversionResult();
++    float result = (int16_t)readValue * ADS1115_3_3V_REMAP_FACTOR;
++    result = std::clamp(result, (float)GAMEPAD_JOYSTICK_MIN, (float)GAMEPAD_JOYSTICK_MAX);
+     instance.pins[channelHop] = (uint16_t)result;
++    rawPins[channelHop] = instance.pins[channelHop];
+ 
+     channelHop = (channelHop + 1) % 4; // Loop 0-3
+     // Skip if disabled
+@@ -112,80 +88,32 @@ void I2CAnalog1115Input::process() {
+       instance.pins[channelHop] = (uint16_t)GAMEPAD_JOYSTICK_MID;
+     }
+     ads->setChannel(channelHop);
+-    lastPoll =
+-        getMillis(); // interval for read (we can't be too fast)
+-                                   // }
+-    // }
+-  }
+-
+-  // Keep cached samples unchanged between ADC conversions.
+-  uint16_t pins[ADS1115_CHANNEL_COUNT];
+-  std::copy_n(instance.pins, ADS1115_CHANNEL_COUNT, pins);
+-
+-  // apply option modifiers
+-  for (int i = 0; i < ADS1115_CHANNEL_COUNT; i++) {
+-    // Clamp value
+-    pins[i] =
+-        std::clamp(pins[i], (uint16_t)GAMEPAD_JOYSTICK_MIN,
+-                   (uint16_t)GAMEPAD_JOYSTICK_MAX);
++    lastPoll = getMillis();
+ 
+-    int32_t offsetPin = pins[i] - GAMEPAD_JOYSTICK_MID;
+-
+-    // Apply By-Channel Deadzone
+-    if (instance.inner_deadzone_enable & (ADS1115_CHANNEL_FLAG_START >> i)) {
+-      if (abs(offsetPin) < instance.inner_deadzone[i]) {
+-        pins[i] = GAMEPAD_JOYSTICK_MID;
+-      }
+-    }
+-    if (instance.outer_deadzone_enable & (ADS1115_CHANNEL_FLAG_START >> i)) {
+-      if (offsetPin > instance.outer_deadzone[i]) {
+-        pins[i] = (uint16_t)(GAMEPAD_JOYSTICK_MAX);
+-      } else if (offsetPin < -instance.outer_deadzone[i]) {
+-        pins[i] = 0;
+-      }
+-    }
+-
+-    // Apply Invert
+-    if (instance.invert & (ADS1115_CHANNEL_FLAG_START >> i)) {
+-      pins[i] = GAMEPAD_JOYSTICK_MAX - pins[i];
+-    }
+-
+-    // TODO apply auto calibration
+-    if (instance.autoCalibrate & (ADS1115_CHANNEL_FLAG_START >> i)) {
+-    }
+-  }
+-
+-  // Apply By-Stick Deadzoning (I have no idea how to do this intelligently to
+-  // be compatible with by-channel deadzones)
+-  if (instance.LStickDeadzoneEnable) {
+-    uint16_t magnitude = CalculateMagnitudeXY(
+-        pins[instance.lxChannel], pins[instance.lyChannel]);
+-    if (magnitude < instance.l_stick_deadzone) {
+-      pins[instance.lxChannel] = GAMEPAD_JOYSTICK_MID;
+-      pins[instance.lyChannel] = GAMEPAD_JOYSTICK_MID;
+-    }
+-  }
+-  if (instance.RStickDeadzoneEnable) {
+-    uint16_t magnitude = CalculateMagnitudeXY(
+-        pins[instance.rxChannel], pins[instance.ryChannel]);
+-    if (magnitude < instance.r_stick_deadzone) {
+-      pins[instance.rxChannel] = GAMEPAD_JOYSTICK_MID;
+-      pins[instance.ryChannel] = GAMEPAD_JOYSTICK_MID;
+-    }
++    shapeSticks(options);
+   }
+ 
+   Gamepad *gamepad = Storage::getInstance().GetGamepad();
+-  gamepad->state.lx = (uint16_t)(pins[instance.lxChannel]);
+-  gamepad->state.ly = (uint16_t)(pins[instance.lyChannel]);
+-  gamepad->state.rx = (uint16_t)(pins[instance.rxChannel]);
+-  gamepad->state.ry = (uint16_t)(pins[instance.ryChannel]);
++  gamepad->state.lx = out[0];
++  gamepad->state.ly = out[1];
++  gamepad->state.rx = out[2];
++  gamepad->state.ry = out[3];
+ }
+ 
+-int16_t I2CAnalog1115Input::CalculateMagnitudeXY(uint16_t &channelX,
+-                                                 uint16_t &channelY) {
+-  int16_t xOffset = channelX - GAMEPAD_JOYSTICK_MID;
+-  int16_t yOffset = channelY - GAMEPAD_JOYSTICK_MID;
+-  uint16_t magnitude =
+-      (uint16_t)sqrt((xOffset * xOffset) + (yOffset * yOffset));
+-  return magnitude;
++void I2CAnalog1115Input::shapeSticks(const AnalogADS1115Options &options) {
++  const uint32_t centers[4] = {options.channel0Center, options.channel1Center,
++                               options.channel2Center, options.channel3Center};
++  auto inv = [&](uint32_t ch) {
++    return (options.invert_enabled & (ADS1115_CHANNEL_FLAG_START >> ch)) != 0;
++  };
++  auto shape = [&](uint32_t chX, uint32_t chY, uint32_t inner, uint32_t outer,
++                   uint32_t curve, uint16_t &oX, uint16_t &oY) {
++    StickShapeParams p = {(uint16_t)centers[chX & 3], (uint16_t)centers[chY & 3],
++                          inv(chX & 3), inv(chY & 3), inner, outer, curve};
++    stickShape(instance.pins[chX & 3], instance.pins[chY & 3], p, GAMEPAD_JOYSTICK_MID, oX, oY);
++  };
++  shape(options.lxChannel, options.lyChannel, options.leftStickDeadzone,
++        options.leftStickOuter, options.leftStickCurve, out[0], out[1]);
++  shape(options.rxChannel, options.ryChannel, options.rightStickDeadzone,
++        options.rightStickOuter, options.rightStickCurve, out[2], out[3]);
+ }
+diff --git a/src/config_utils.cpp b/src/config_utils.cpp
+index 1c3c227..f7c6899 100644
+--- a/src/config_utils.cpp
++++ b/src/config_utils.cpp
+@@ -1024,6 +1024,15 @@ void ConfigUtils::initUnsetPropertiesWithDefaults(Config& config)
+     INIT_UNSET_PROPERTY(config.addonOptions.analogADS1115Options, lyChannel, ANALOG1115_LY_CHANNEL);
+     INIT_UNSET_PROPERTY(config.addonOptions.analogADS1115Options, rxChannel, ANALOG1115_RX_CHANNEL);
+     INIT_UNSET_PROPERTY(config.addonOptions.analogADS1115Options, ryChannel, ANALOG1115_RY_CHANNEL);
++    INIT_UNSET_PROPERTY(config.addonOptions.analogADS1115Options, leftStickOuter, 95);
++    INIT_UNSET_PROPERTY(config.addonOptions.analogADS1115Options, rightStickOuter, 95);
++    INIT_UNSET_PROPERTY(config.addonOptions.analogADS1115Options, leftStickCurve, 0);
++    INIT_UNSET_PROPERTY(config.addonOptions.analogADS1115Options, rightStickCurve, 0);
++    INIT_UNSET_PROPERTY(config.addonOptions.analogADS1115Options, channel0Center, GAMEPAD_JOYSTICK_MID);
++    INIT_UNSET_PROPERTY(config.addonOptions.analogADS1115Options, channel1Center, GAMEPAD_JOYSTICK_MID);
++    INIT_UNSET_PROPERTY(config.addonOptions.analogADS1115Options, channel2Center, GAMEPAD_JOYSTICK_MID);
++    INIT_UNSET_PROPERTY(config.addonOptions.analogADS1115Options, channel3Center, GAMEPAD_JOYSTICK_MID);
++    INIT_UNSET_PROPERTY(config.addonOptions.analogADS1115Options, pollIntervalMs, 8);
+ 
+     // addonOptions.analogADS1219Options
+     INIT_UNSET_PROPERTY(config.addonOptions.analogADS1219Options, enabled, !!I2C_ANALOG1219_ENABLED);
+diff --git a/src/display/ui/elements/GPMenu.cpp b/src/display/ui/elements/GPMenu.cpp
+index 46e5b76..307721a 100644
+--- a/src/display/ui/elements/GPMenu.cpp
++++ b/src/display/ui/elements/GPMenu.cpp
+@@ -18,8 +18,8 @@ void GPMenu::draw() {
+         getRenderer()->drawText((21-this->menuTitle.length()) / 2, 0, this->menuTitle);
+ 
+         std::string pageDisplay = "";
+-        pageDisplay += "Page: " + std::to_string(itemPage+1) + "/" + std::to_string(totalPages);
+-        getRenderer()->drawText(11, 7, pageDisplay);
++        pageDisplay += std::to_string(itemPage+1) + "/" + std::to_string(totalPages);
++        if (totalPages > 1) getRenderer()->drawText(21 - pageDisplay.length(), 7, pageDisplay);
+ 
+         if (this->menuEntryData->size() > 0) {
+             for (uint8_t menuLine = 0; menuLine < currPageItems; menuLine++) {
+@@ -29,11 +29,16 @@ void GPMenu::draw() {
+                 if (lineValue != -1) {
+                     showCurrentOption = (this->menuEntryData->at(pageLine).currentValue() == this->menuEntryData->at(pageLine).optionValue);
+                 }
+-                getRenderer()->drawText(2, 2+menuLine, this->menuEntryData->at(pageLine).label + (showCurrentOption ? " *" : ""));
++                const MenuEntry& entry = this->menuEntryData->at(pageLine);
++                getRenderer()->drawText(2, 1+menuLine, entry.label + (showCurrentOption ? " *" : ""));
++                if (entry.valueText) {
++                    std::string value = entry.valueText();
++                    getRenderer()->drawText(21 - value.length(), 1+menuLine, value);
++                }
+             }
+         }
+ 
+         // draw cursor
+-        getRenderer()->drawText(1, 2+(this->menuIndex % this->menuSizeY), CHAR_RIGHT);
++        getRenderer()->drawText(1, 1+(this->menuIndex % this->menuSizeY), CHAR_RIGHT);
+     }
+ }
+diff --git a/src/display/ui/screens/MainMenuScreen.cpp b/src/display/ui/screens/MainMenuScreen.cpp
+index 658d775..10e6a25 100644
+--- a/src/display/ui/screens/MainMenuScreen.cpp
++++ b/src/display/ui/screens/MainMenuScreen.cpp
+@@ -1,13 +1,230 @@
+ #include "MainMenuScreen.h"
+ #include "hardware/watchdog.h"
+ #include "system.h"
++#include "addons/i2canalog1115.h"
++#include "version.h"
+ 
+ extern uint32_t getMillis();
+ 
++static AnalogADS1115Options& stickOpts() { return Storage::getInstance().getAddonOptions().analogADS1115Options; }
++static void stepValue(uint32_t& v, int8_t d, int32_t lo, int32_t hi) {
++    int32_t n = (int32_t)v + d;
++    v = n < lo ? lo : (n > hi ? hi : n);
++}
++static uint32_t stickChannel(bool right, bool y) {
++    AnalogADS1115Options& o = stickOpts();
++    return (right ? (y ? o.ryChannel : o.rxChannel) : (y ? o.lyChannel : o.lxChannel)) & 3;
++}
++static uint32_t& channelCenter(uint32_t ch) {
++    AnalogADS1115Options& o = stickOpts();
++    uint32_t* c[4] = {&o.channel0Center, &o.channel1Center, &o.channel2Center, &o.channel3Center};
++    return *c[ch & 3];
++}
++
++// shortcut: tabla fija de los botones fisicos del Mando Pro (pin, nombre impreso, funcion de fabrica);
++// si el firmware se usa en otra placa, mover esta tabla a su BoardConfig.h
++static const struct { Pin_t pin; const char* name; GpioAction def; } kButtons[] = {
++    {0, "A", GpioAction::BUTTON_PRESS_B1},   {2, "B", GpioAction::BUTTON_PRESS_B2},
++    {1, "X", GpioAction::BUTTON_PRESS_B3},   {3, "Y", GpioAction::BUTTON_PRESS_B4},
++    {16, "LB", GpioAction::BUTTON_PRESS_L1}, {28, "RB", GpioAction::BUTTON_PRESS_R1},
++    {15, "L3", GpioAction::BUTTON_PRESS_L3}, {4, "R3", GpioAction::BUTTON_PRESS_R3},
++    {13, "Arriba", GpioAction::BUTTON_PRESS_UP},  {12, "Abajo", GpioAction::BUTTON_PRESS_DOWN},
++    {14, "Izq", GpioAction::BUTTON_PRESS_LEFT},   {11, "Der", GpioAction::BUTTON_PRESS_RIGHT},
++};
++// Start, Select y Home no se reasignan: abren y manejan el menu
++static const struct { Pin_t pin; GpioAction def; } kFixed[] = {
++    {5, GpioAction::BUTTON_PRESS_S2}, {10, GpioAction::BUTTON_PRESS_S1}, {8, GpioAction::BUTTON_PRESS_A1},
++};
++static const struct { GpioAction action; const char* name; } kFunctions[] = {
++    {GpioAction::BUTTON_PRESS_B1, "A"},   {GpioAction::BUTTON_PRESS_B2, "B"},
++    {GpioAction::BUTTON_PRESS_B3, "X"},   {GpioAction::BUTTON_PRESS_B4, "Y"},
++    {GpioAction::BUTTON_PRESS_L1, "LB"},  {GpioAction::BUTTON_PRESS_R1, "RB"},
++    {GpioAction::BUTTON_PRESS_L2, "LT"},  {GpioAction::BUTTON_PRESS_R2, "RT"},
++    {GpioAction::BUTTON_PRESS_L3, "L3"},  {GpioAction::BUTTON_PRESS_R3, "R3"},
++    {GpioAction::BUTTON_PRESS_UP, "Arriba"},  {GpioAction::BUTTON_PRESS_DOWN, "Abajo"},
++    {GpioAction::BUTTON_PRESS_LEFT, "Izq"},   {GpioAction::BUTTON_PRESS_RIGHT, "Der"},
++    {GpioAction::BUTTON_PRESS_TURBO, "Turbo"}, {GpioAction::NONE, "Nada"},
++};
++static const int32_t kFunctionCount = sizeof(kFunctions) / sizeof(kFunctions[0]);
++
++// Pines fisicos cuya funcion de fabrica es "a" (el menu responde siempre a los botones fisicos)
++static Mask_t physicalMask(GpioAction a) {
++    Mask_t m = 0;
++    for (const auto& b : kButtons) if (b.def == a) m |= Mask_t{1} << b.pin;
++    for (const auto& b : kFixed) if (b.def == a) m |= Mask_t{1} << b.pin;
++    return m;
++}
++
++std::vector<MenuEntry> MainMenuScreen::buildRemapMenu() {
++    std::vector<MenuEntry> menu;
++    for (const auto& b : kButtons) {
++        Pin_t pin = b.pin;
++        menu.push_back({std::string("Boton ") + b.name, NULL, nullptr, [this] { return modeValue(); }, nullptr, -1,
++            [pin] {
++                GpioAction a = Storage::getInstance().getActiveProfileMappings().pins[pin].action;
++                for (const auto& f : kFunctions) if (f.action == a) return std::string(f.name);
++                return std::string("Otro");
++            },
++            [this, pin](int8_t d) {
++                GpioAction& a = Storage::getInstance().getActiveProfileMappings().pins[pin].action;
++                int32_t i = 0;
++                while (i < kFunctionCount && kFunctions[i].action != a) i++;
++                i = (i == kFunctionCount) ? 0 : (i + kFunctionCount + d) % kFunctionCount;
++                a = kFunctions[i].action;
++                getGamepad()->remapPending = true;
++                markChanged();
++            }});
++    }
++    return menu;
++}
++
++void MainMenuScreen::rebuildProfilesMenu() {
++    ProfileOptions& po = Storage::getInstance().getProfileOptions();
++    profilesMenu.clear();
++    for (uint8_t n = 1; n <= po.gpioMappingsSets_count + 1; n++) {
++        if (n > 1 && !po.gpioMappingsSets[n - 2].enabled) continue;
++        profilesMenu.push_back({mandoProProfileName(n), NULL, nullptr, std::bind(&MainMenuScreen::currentProfile, this),
++                                std::bind(&MainMenuScreen::selectProfile, this), n});
++    }
++}
++
++// Copia los botones del perfil en uso (con lo reasignado) a otro perfil (2 a 6).
++// El perfil 1 no se pisa: guarda los pines que usan la pantalla y los sticks.
++void MainMenuScreen::copyProfileTo(uint8_t slot) {
++    Storage& s = Storage::getInstance();
++    ProfileOptions& po = s.getProfileOptions();
++    GpioMappings src = s.getActiveProfileMappings();
++    if (po.gpioMappingsSets_count < slot - 1) po.gpioMappingsSets_count = slot - 1;
++    po.gpioMappingsSets[slot - 2] = src;
++    po.gpioMappingsSets[slot - 2].enabled = true;
++    po.gpioMappingsSets[slot - 2].pins_count = NUM_BANK0_GPIOS;
++    rebuildProfilesMenu();
++    markChanged();
++}
++
++std::vector<MenuEntry> MainMenuScreen::buildCopyMenu() {
++    std::vector<MenuEntry> menu;
++    for (uint8_t slot = 2; slot <= 6; slot++) {
++        menu.push_back({"Perfil " + std::to_string(slot), NULL, nullptr, [this] { return modeValue(); },
++            [this, slot] { copyProfileTo(slot); }, -1,
++            [slot] {
++                ProfileOptions& po = Storage::getInstance().getProfileOptions();
++                bool used = slot - 2 < po.gpioMappingsSets_count && po.gpioMappingsSets[slot - 2].enabled;
++                if (!used) return std::string("vacio");
++                const char* label = po.gpioMappingsSets[slot - 2].profileLabel;
++                return std::string(label[0] ? label : "usado");
++            }});
++    }
++    return menu;
++}
++
++void MainMenuScreen::restoreButtons() {
++    GpioMappingInfo* pins = Storage::getInstance().getActiveProfileMappings().pins;
++    for (const auto& b : kButtons) pins[b.pin].action = b.def;
++    for (const auto& b : kFixed) pins[b.pin].action = b.def;
++    restored = true;
++    getGamepad()->remapPending = true;
++    markChanged();
++}
++
++// Rotar un stick = cambiar X/Y (canales) + invertir (bits por canal, canal 0 = 0b1000).
++// k: 0 = 0, 1 = 90, 2 = 180, 3 = 270 grados. Devuelve -1 si el estado no es una rotacion (espejado).
++static void stickRotationState(bool right, int k, uint32_t& cx, uint32_t& cy, uint32_t& inv) {
++    uint32_t a = right ? ANALOG1115_RX_CHANNEL : ANALOG1115_LX_CHANNEL;
++    uint32_t b = right ? ANALOG1115_RY_CHANNEL : ANALOG1115_LY_CHANNEL;
++    bool swap = k & 1;
++    cx = swap ? b : a;
++    cy = swap ? a : b;
++    inv = ((k == 1 || k == 2) ? (0b1000u >> cx) : 0) | ((k == 2 || k == 3) ? (0b1000u >> cy) : 0);
++}
++static int getStickRotation(bool right) {
++    const AnalogADS1115Options& o = stickOpts();
++    uint32_t a = right ? ANALOG1115_RX_CHANNEL : ANALOG1115_LX_CHANNEL;
++    uint32_t b = right ? ANALOG1115_RY_CHANNEL : ANALOG1115_LY_CHANNEL;
++    uint32_t bits = (0b1000u >> a) | (0b1000u >> b);
++    for (int k = 0; k < 4; k++) {
++        uint32_t cx, cy, inv;
++        stickRotationState(right, k, cx, cy, inv);
++        if ((right ? o.rxChannel : o.lxChannel) == cx && (right ? o.ryChannel : o.lyChannel) == cy &&
++            (o.invert_enabled & bits) == inv) return k;
++    }
++    return -1;
++}
++static void setStickRotation(bool right, int k) {
++    AnalogADS1115Options& o = stickOpts();
++    uint32_t cx, cy, inv;
++    stickRotationState(right, k, cx, cy, inv);
++    uint32_t bits = (0b1000u >> cx) | (0b1000u >> cy);
++    (right ? o.rxChannel : o.lxChannel) = cx;
++    (right ? o.ryChannel : o.lyChannel) = cy;
++    o.invert_enabled = (o.invert_enabled & ~bits) | inv;
++}
++
++std::vector<MenuEntry> MainMenuScreen::buildStickMenu(bool right) {
++    auto mv = [this] { return modeValue(); };
++    return {
++        {"Zona centro", NULL, nullptr, mv, nullptr, -1,
++            [right] { return std::to_string(right ? stickOpts().rightStickDeadzone : stickOpts().leftStickDeadzone) + "%"; },
++            [this, right](int8_t d) { stepValue(right ? stickOpts().rightStickDeadzone : stickOpts().leftStickDeadzone, d, 0, 30); markChanged(); }},
++        {"Zona borde", NULL, nullptr, mv, nullptr, -1,
++            [right] { return std::to_string(right ? stickOpts().rightStickOuter : stickOpts().leftStickOuter) + "%"; },
++            [this, right](int8_t d) { stepValue(right ? stickOpts().rightStickOuter : stickOpts().leftStickOuter, d, 70, 100); markChanged(); }},
++        {"Curva", NULL, nullptr, mv, nullptr, -1,
++            [right] {
++                static const char* names[] = {"Lineal", "Suave", "Agresiva"};
++                return std::string(names[(right ? stickOpts().rightStickCurve : stickOpts().leftStickCurve) % 3]);
++            },
++            [this, right](int8_t d) { stepValue(right ? stickOpts().rightStickCurve : stickOpts().leftStickCurve, d, 0, 2); markChanged(); }},
++        // Para un stick montado girado (gira lo que recibe el PC)
++        {"Rotar", NULL, nullptr, mv, nullptr, -1,
++            [right] {
++                static const char* names[] = {"0 grados", "90 grados", "180 grados", "270 grados"};
++                int k = getStickRotation(right);
++                return std::string(k < 0 ? "Otro" : names[k]);
++            },
++            [this, right](int8_t d) {
++                int k = getStickRotation(right);
++                setStickRotation(right, k < 0 ? 0 : (k + 4 + d) % 4);
++                markChanged();
++            }},
++        // Toma la lectura actual como centro: el stick debe estar suelto
++        {"Calibrar", NULL, nullptr, mv,
++            [this, right] {
++                for (bool y : {false, true}) {
++                    uint32_t ch = stickChannel(right, y);
++                    channelCenter(ch) = I2CAnalog1115Input::rawPins[ch];
++                }
++                calibrated[right] = true;
++                markChanged();
++            }, -1,
++            [this, right] { return std::string(calibrated[right] ? "listo" : "suelta+A"); }},
++    };
++}
++
++void MainMenuScreen::openSubmenu(std::vector<MenuEntry>* menu, const std::string& title) {
++    menuStack.push_back({currentMenu, currentTitle, gpMenu->getIndex()});
++    currentMenu = menu;
++    currentTitle = title;
++    gpMenu->setMenuData(currentMenu);
++    gpMenu->setMenuTitle(currentTitle);
++    gpMenu->setIndex(0);
++}
++
++void MainMenuScreen::closeSubmenu() {
++    MenuLevel level = menuStack.back();
++    menuStack.pop_back();
++    currentMenu = level.menu;
++    currentTitle = level.title;
++    gpMenu->setMenuData(currentMenu);
++    gpMenu->setMenuTitle(currentTitle);
++    gpMenu->setIndex(level.index);
++}
++
+ void MainMenuScreen::init() {
+     getRenderer()->clearScreen();
+     currentMenu = &mainMenu;
+-    previousMenu = nullptr;
++    menuStack.clear();
++    currentTitle = MAIN_MENU_NAME;
+ 
+     exitToScreen = -1;
+ 
+@@ -31,27 +248,7 @@ void MainMenuScreen::init() {
+     mapMenuBack = new GamepadButtonMapping(GAMEPAD_MASK_B2);
+     mapMenuToggle = new GamepadButtonMapping(0);
+ 
+-    // populate the profiles menu
+-    uint8_t profileCount = (sizeof(Storage::getInstance().getProfileOptions().gpioMappingsSets)/sizeof(GpioMappings))+1;
+-    for (uint8_t profileCtr = 0; profileCtr < profileCount; profileCtr++) {
+-        std::string menuLabel = "";
+-        if (profileCtr == 0) {
+-            menuLabel = Storage::getInstance().getGpioMappings().profileLabel;
+-            // If Profile #1 has no name, set it to Profile #1
+-            if (menuLabel.empty()) {
+-                menuLabel = "Profile #" + std::to_string(profileCtr+1);
+-            }
+-        } else {
+-            menuLabel = Storage::getInstance().getProfileOptions().gpioMappingsSets[profileCtr-1].profileLabel;
+-            // Do not show other profiles if they are empty
+-            if (menuLabel.empty()) {
+-                continue;
+-            }
+-        }
+-        
+-        MenuEntry menuEntry = {menuLabel, NULL, nullptr, std::bind(&MainMenuScreen::currentProfile, this), std::bind(&MainMenuScreen::selectProfile, this), profileCtr+1};
+-        profilesMenu.push_back(menuEntry);
+-    }
++    rebuildProfilesMenu();
+ 
+     socdModeMenu.clear();
+     const GamepadOptions& gamepadOptions = Storage::getInstance().getGamepadOptions();
+@@ -80,24 +277,45 @@ void MainMenuScreen::init() {
+             default:    break;
+         }
+     }
++    // Mando Pro: cruceta para moverse, R3 o A para elegir, Home o B para volver (botones fisicos)
++    mapMenuUp->pinMask |= physicalMask(GpioAction::BUTTON_PRESS_UP);
++    mapMenuDown->pinMask |= physicalMask(GpioAction::BUTTON_PRESS_DOWN);
++    mapMenuLeft->pinMask |= physicalMask(GpioAction::BUTTON_PRESS_LEFT);
++    mapMenuRight->pinMask |= physicalMask(GpioAction::BUTTON_PRESS_RIGHT);
++    mapMenuSelect->pinMask |= physicalMask(GpioAction::BUTTON_PRESS_R3) | physicalMask(GpioAction::BUTTON_PRESS_B1);
++    mapMenuBack->pinMask |= physicalMask(GpioAction::BUTTON_PRESS_A1) | physicalMask(GpioAction::BUTTON_PRESS_B2);
++
++    savedBase = Storage::getInstance().getGpioMappings();
++    savedProfiles = Storage::getInstance().getProfileOptions();
++    savedDisplay = Storage::getInstance().getDisplayOptions();
++    infoView = false;
++    confirmReset = false;
++    savedShotCount = Storage::getInstance().getAddonOptions().turboOptions.shotCount;
++    restored = false;
++
++    savedSticks = Storage::getInstance().getAddonOptions().analogADS1115Options;
++    savedDebounce = Storage::getInstance().getGamepadOptions().debounceDelay;
++    liveChanged = false;
++    liveView = false;
++    getGamepad()->menuOpen = true;
+ 
+     changeRequiresReboot = false;
+     changeRequiresSave = false;
+     prevInputMode = Storage::getInstance().GetGamepad()->getOptions().inputMode;
+     updateInputMode = Storage::getInstance().GetGamepad()->getOptions().inputMode;
+-    
++
+     prevDpadMode = Storage::getInstance().GetGamepad()->getOptions().dpadMode;
+     updateDpadMode = Storage::getInstance().GetGamepad()->getOptions().dpadMode;
+-    
++
+     prevSocdMode = Storage::getInstance().GetGamepad()->getStoredSOCDMode();
+     updateSocdMode = Storage::getInstance().GetGamepad()->getStoredSOCDMode();
+-    
++
+     prevProfile = Storage::getInstance().GetGamepad()->getOptions().profileNumber;
+     updateProfile = Storage::getInstance().GetGamepad()->getOptions().profileNumber;
+-    
++
+     prevFocus = Storage::getInstance().getAddonOptions().focusModeOptions.enabled;
+     updateFocus = Storage::getInstance().getAddonOptions().focusModeOptions.enabled;
+-    
++
+     prevTurbo = Storage::getInstance().getAddonOptions().turboOptions.enabled;
+     updateTurbo = Storage::getInstance().getAddonOptions().turboOptions.enabled;
+ 
+@@ -105,6 +323,7 @@ void MainMenuScreen::init() {
+ }
+ 
+ void MainMenuScreen::shutdown() {
++    getGamepad()->menuOpen = false;
+     clearElements();
+     delete mapMenuUp;
+     delete mapMenuDown;
+@@ -118,36 +337,62 @@ void MainMenuScreen::shutdown() {
+ 
+ void MainMenuScreen::drawScreen() {
+     if (gpMenu == nullptr) return;
+-    gpMenu->setVisibility(!screenIsPrompting);
++    gpMenu->setVisibility(!screenIsPrompting && !liveView && !infoView);
+ 
+-    if (!screenIsPrompting) {
+-
+-    } else {
+-        getRenderer()->drawText(1, 1, "Config has changed.");
+-        if (changeRequiresSave && !changeRequiresReboot) {
+-            getRenderer()->drawText(3, 3, "Would you like");
+-            getRenderer()->drawText(6, 4, "to save?");
+-        } else if (changeRequiresSave && changeRequiresReboot) {
+-            getRenderer()->drawText(3, 3, "Would you like");
+-            getRenderer()->drawText(1, 4, "to save & restart?");
++    if (screenIsPrompting) {
++        getRenderer()->drawText(5, 1, "Hay cambios");
++        if (changeRequiresReboot) {
++            getRenderer()->drawText(1, 3, "Guardar y reiniciar?");
+         } else {
+-
++            getRenderer()->drawText(6, 3, "Guardar?");
+         }
+-        
++
+         if (promptChoice) getRenderer()->drawText(5, 6, CHAR_RIGHT);
+-        getRenderer()->drawText(6, 6, "Yes");
++        getRenderer()->drawText(6, 6, "Si");
+         if (!promptChoice) getRenderer()->drawText(11, 6, CHAR_RIGHT);
+         getRenderer()->drawText(12, 6, "No");
++    } else if (liveView) {
++        drawLiveView();
++    } else if (infoView) {
++        drawInfoView();
++    } else {
++        getRenderer()->drawText(0, 7, "R3:ok Home:volver");
+     }
+ }
+ 
++void MainMenuScreen::drawStick(uint16_t cx, uint16_t cy, uint16_t r, uint16_t x, uint16_t y, uint32_t innerPct) {
++    drawStickGauge(getRenderer(), cx, cy, r, x, y, innerPct);
++}
++
++void MainMenuScreen::drawInfoView() {
++    Storage& s = Storage::getInstance();
++    GPGFX* r = getRenderer();
++    r->drawText(5, 0, "Mando Pro");
++    r->drawText(0, 1, "GP2040-CE " GP2040VERSIONID);
++    r->drawText(0, 2, "Perfil: " + mandoProProfileName(s.getGamepadOptions().profileNumber));
++    r->drawText(0, 3, "Sticks cada " + std::to_string(4 * s.getAddonOptions().analogADS1115Options.pollIntervalMs) + " ms");
++    r->drawText(0, 4, "Rebote " + std::to_string(s.getGamepadOptions().debounceDelay) + " ms");
++    r->drawText(0, 7, "Home: volver");
++}
++
++void MainMenuScreen::drawLiveView() {
++    // Lo que recibe el PC (ya con centro, zona muerta y curva); el aro chico es la zona muerta
++    const GamepadState& s = getProcessedGamepad()->state;
++    const AnalogADS1115Options& o = stickOpts();
++    getRenderer()->drawText(3, 0, "Sticks en vivo");
++    drawStick(32, 34, 22, s.lx, s.ly, o.leftStickDeadzone);
++    drawStick(96, 34, 22, s.rx, s.ry, o.rightStickDeadzone);
++    getRenderer()->drawText(0, 7, "Home: volver");
++}
++
+ void MainMenuScreen::setMenu(std::vector<MenuEntry>* menu) {
+     currentMenu = menu;
+ }
+ 
+ void MainMenuScreen::setMenuHome() {
+     currentMenu = &mainMenu;
+-    previousMenu = nullptr;
++    menuStack.clear();
++    currentTitle = MAIN_MENU_NAME;
+ 
+     exitToScreen = -1;
+     prevValues = Storage::getInstance().GetGamepad()->debouncedGpio;
+@@ -156,39 +401,39 @@ void MainMenuScreen::setMenuHome() {
+ 
+ int8_t MainMenuScreen::update() {
+     if (isMenuReady) {
+-        GamepadOptions & gamepadOptions = Storage::getInstance().getGamepadOptions();
++        // Se lee directo de los pines: el estado del mando se borra mientras el menu esta abierto
+         Mask_t values = Storage::getInstance().GetGamepad()->debouncedGpio;
+-        uint16_t buttonState = getGamepad()->state.buttons;
+-        uint8_t dpadState = getGamepad()->state.dpad;
+-
+-        if (prevValues != values) {
+-            if (values & mapMenuUp->pinMask) updateMenuNavigation(GpioAction::MENU_NAVIGATION_UP);
+-            else if (values & mapMenuDown->pinMask) updateMenuNavigation(GpioAction::MENU_NAVIGATION_DOWN);
+-            else if (values & mapMenuLeft->pinMask) updateMenuNavigation(GpioAction::MENU_NAVIGATION_LEFT);
+-            else if (values & mapMenuRight->pinMask) updateMenuNavigation(GpioAction::MENU_NAVIGATION_RIGHT);
+-            else if (values & mapMenuSelect->pinMask) updateMenuNavigation(GpioAction::MENU_NAVIGATION_SELECT);
+-            else if (values & mapMenuBack->pinMask) updateMenuNavigation(GpioAction::MENU_NAVIGATION_BACK);
+-            else if (values & mapMenuToggle->pinMask) {
+-                // Menu toggle will always exit out of main menu
+-                exitToScreen = DisplayMode::BUTTONS;
+-                exitToScreenBeforePrompt = DisplayMode::BUTTONS;
+-            }
+-        }
+-        if (gamepadOptions.miniMenuGamepadInput == true ) {
+-            if (prevDpadState != dpadState ) {
+-                if (dpadState == mapMenuUp->buttonMask) updateMenuNavigation(GpioAction::MENU_NAVIGATION_UP);
+-                else if (dpadState == mapMenuDown->buttonMask) updateMenuNavigation(GpioAction::MENU_NAVIGATION_DOWN);
+-                else if (dpadState == mapMenuLeft->buttonMask) updateMenuNavigation(GpioAction::MENU_NAVIGATION_LEFT);
+-                else if (dpadState == mapMenuRight->buttonMask) updateMenuNavigation(GpioAction::MENU_NAVIGATION_RIGHT);
+-            }
+-            if ( prevButtonState != buttonState ) {
+-                if (buttonState == mapMenuSelect->buttonMask) updateMenuNavigation(GpioAction::MENU_NAVIGATION_SELECT);
+-                else if (buttonState == mapMenuBack->buttonMask) updateMenuNavigation(GpioAction::MENU_NAVIGATION_BACK);
+-            }
++        // Cualquier stick inclinado a mas de la mitad cuenta como la flecha de la cruceta
++        const GamepadState& st = getProcessedGamepad()->state;
++        const int32_t half = 16384;
++        auto tilt = [&](int32_t v) { return v - GAMEPAD_JOYSTICK_MID; };
++        if (tilt(st.ly) < -half || tilt(st.ry) < -half) values |= mapMenuUp->pinMask;
++        if (tilt(st.ly) > half || tilt(st.ry) > half) values |= mapMenuDown->pinMask;
++        if (tilt(st.lx) < -half || tilt(st.rx) < -half) values |= mapMenuLeft->pinMask;
++        if (tilt(st.lx) > half || tilt(st.rx) > half) values |= mapMenuRight->pinMask;
++        Mask_t pressed = values & ~prevValues;
++
++        if (pressed & mapMenuUp->pinMask) updateMenuNavigation(GpioAction::MENU_NAVIGATION_UP);
++        else if (pressed & mapMenuDown->pinMask) updateMenuNavigation(GpioAction::MENU_NAVIGATION_DOWN);
++        else if (pressed & mapMenuLeft->pinMask) updateMenuNavigation(GpioAction::MENU_NAVIGATION_LEFT);
++        else if (pressed & mapMenuRight->pinMask) updateMenuNavigation(GpioAction::MENU_NAVIGATION_RIGHT);
++        else if (pressed & mapMenuSelect->pinMask) updateMenuNavigation(GpioAction::MENU_NAVIGATION_SELECT);
++        else if (pressed & mapMenuBack->pinMask) updateMenuNavigation(GpioAction::MENU_NAVIGATION_BACK);
++        else if (pressed & mapMenuToggle->pinMask) updateMenuNavigation(GpioAction::MENU_NAVIGATION_TOGGLE);
++
++        // Mantener una direccion repite (recorrer listas y valores rapido)
++        uint32_t now = getMillis();
++        Mask_t held = values & (mapMenuUp->pinMask | mapMenuDown->pinMask | mapMenuLeft->pinMask | mapMenuRight->pinMask);
++        if (held == 0 || (pressed & held)) {
++            heldSince = now;
++            lastRepeat = now;
++        } else if (now - heldSince > 400 && now - lastRepeat > 100) {
++            lastRepeat = now;
++            updateMenuNavigation((held & mapMenuUp->pinMask) ? GpioAction::MENU_NAVIGATION_UP :
++                                 (held & mapMenuDown->pinMask) ? GpioAction::MENU_NAVIGATION_DOWN :
++                                 (held & mapMenuLeft->pinMask) ? GpioAction::MENU_NAVIGATION_LEFT : GpioAction::MENU_NAVIGATION_RIGHT);
+         }
+ 
+-        prevButtonState = buttonState;
+-        prevDpadState = dpadState;
+         prevValues = values;
+ 
+         // Core0 Event Navigations
+@@ -222,6 +467,10 @@ void MainMenuScreen::updateMenuNavigation(GpioAction action) {
+     uint16_t menuSize = gpMenu->getDataSize();
+ 
+     if (isMenuReady) {
++        if ((liveView || infoView) && action != GpioAction::MENU_NAVIGATION_TOGGLE) {
++            if (action == GpioAction::MENU_NAVIGATION_SELECT || action == GpioAction::MENU_NAVIGATION_BACK) liveView = infoView = false;
++            return;
++        }
+         if (screenIsPrompting) {
+             switch(action) {
+                 case GpioAction::MENU_NAVIGATION_UP:
+@@ -247,7 +496,8 @@ void MainMenuScreen::updateMenuNavigation(GpioAction action) {
+                     break;
+             }
+         } else {
+-            switch (action) { 
++            if (action == GpioAction::MENU_NAVIGATION_UP || action == GpioAction::MENU_NAVIGATION_DOWN) confirmReset = false;
++            switch (action) {
+                 case GpioAction::MENU_NAVIGATION_UP:
+                     if ( menuIndex == 0 ) {
+                         gpMenu->setIndex(menuSize-1);
+@@ -263,42 +513,47 @@ void MainMenuScreen::updateMenuNavigation(GpioAction action) {
+                     }
+                     break;
+                 case GpioAction::MENU_NAVIGATION_LEFT:
+-                    if ((menuIndex-menuLineSize) > 0) {
++                    if (currentMenu->at(menuIndex).adjust) {
++                        currentMenu->at(menuIndex).adjust(-1);
++                    } else if ((menuIndex-menuLineSize) > 0) {
+                         gpMenu->setIndex(menuIndex - menuLineSize);
+                     } else {
+                         gpMenu->setIndex(0);
+                     }
+                     break;
+                 case GpioAction::MENU_NAVIGATION_RIGHT:
+-                    if ((menuIndex+menuLineSize) < (menuSize-1)) {
++                    if (currentMenu->at(menuIndex).adjust) {
++                        currentMenu->at(menuIndex).adjust(1);
++                    } else if ((menuIndex+menuLineSize) < (menuSize-1)) {
+                         gpMenu->setIndex(menuIndex + menuLineSize);
+                     } else {
+                         gpMenu->setIndex(menuSize-1);
+                     }
+                     break;
+-                case GpioAction::MENU_NAVIGATION_SELECT:
+-                    if (currentMenu->at(menuIndex).submenu != nullptr) {
+-                        previousMenu = currentMenu;
+-                        currentMenu = currentMenu->at(menuIndex).submenu;
+-                        gpMenu->setMenuData(currentMenu);
+-                        gpMenu->setMenuTitle(previousMenu->at(menuIndex).label);
+-                        gpMenu->setIndex(0);
+-                    } else {
+-                        currentMenu->at(menuIndex).action();
++                case GpioAction::MENU_NAVIGATION_SELECT: {
++                    MenuEntry& entry = currentMenu->at(menuIndex);
++                    if (entry.submenu != nullptr) {
++                        openSubmenu(entry.submenu, entry.label);
++                    } else if (entry.action) {
++                        entry.action();
++                    } else if (entry.adjust) {
++                        entry.adjust(1);
+                     }
+                     break;
++                }
+                 case GpioAction::MENU_NAVIGATION_BACK:
+-                    if (previousMenu != nullptr) {
+-                        currentMenu = previousMenu;
+-                        previousMenu = nullptr;
+-                        gpMenu->setMenuData(currentMenu);
+-                        gpMenu->setMenuTitle(MAIN_MENU_NAME);
+-                        gpMenu->setIndex(0);
++                    if (!menuStack.empty()) {
++                        closeSubmenu();
+                     } else {
+                         exitToScreen = DisplayMode::BUTTONS;
+                         exitToScreenBeforePrompt = DisplayMode::BUTTONS;
+                     }
+                     break;
++                case GpioAction::MENU_NAVIGATION_TOGGLE:
++                    liveView = false;
++                    exitToScreen = DisplayMode::BUTTONS;
++                    exitToScreenBeforePrompt = DisplayMode::BUTTONS;
++                    break;
+                 default:
+                     break;
+             }
+@@ -307,12 +562,8 @@ void MainMenuScreen::updateMenuNavigation(GpioAction action) {
+ }
+ 
+ void MainMenuScreen::chooseAndReturn() {
+-    if (previousMenu != nullptr) {
+-        currentMenu = previousMenu;
+-        previousMenu = nullptr;
+-        gpMenu->setMenuData(currentMenu);
+-        gpMenu->setMenuTitle(MAIN_MENU_NAME);
+-        gpMenu->setIndex(0);
++    if (!menuStack.empty()) {
++        closeSubmenu();
+     } else {
+         exitToScreen = DisplayMode::BUTTONS;
+         exitToScreenBeforePrompt = DisplayMode::BUTTONS;
+@@ -394,6 +645,16 @@ void MainMenuScreen::resetOptions() {
+         if (prevFocus != updateFocus) updateFocus = prevFocus;
+         if (prevTurbo != updateTurbo) updateTurbo = prevTurbo;
+     }
++    if (liveChanged) {
++        Storage::getInstance().getAddonOptions().analogADS1115Options = savedSticks;
++        Storage::getInstance().getGamepadOptions().debounceDelay = savedDebounce;
++        Storage::getInstance().getGpioMappings() = savedBase;
++        Storage::getInstance().getProfileOptions() = savedProfiles;
++        Storage::getInstance().getDisplayOptions() = savedDisplay;
++        Storage::getInstance().getAddonOptions().turboOptions.shotCount = savedShotCount;
++        getGamepad()->remapPending = true;
++        liveChanged = false;
++    }
+ 
+     changeRequiresSave = false;
+     changeRequiresReboot = false;
+@@ -430,6 +691,10 @@ void MainMenuScreen::saveOptions() {
+             addonOptions.turboOptions.enabled = (bool)updateTurbo;
+             saveHasChanged = true;
+         }
++        if (liveChanged) {
++            saveHasChanged = true;
++            liveChanged = false;
++        }
+ 
+         if (saveHasChanged) {
+             EventManager::getInstance().triggerEvent(new GPStorageSaveEvent(true, changeRequiresReboot));
+@@ -486,7 +751,10 @@ void MainMenuScreen::selectTurboMode() {
+ 
+         chooseAndReturn();
+ 
+-        if (prevTurbo != valueToSave) changeRequiresSave = true;
++        if (prevTurbo != valueToSave) {
++            changeRequiresSave = true;
++            changeRequiresReboot = true;
++        }
+     }
+ }
+ 
+diff --git a/src/gp2040.cpp b/src/gp2040.cpp
+index e9a1ddf..8a1bf8d 100644
+--- a/src/gp2040.cpp
++++ b/src/gp2040.cpp
+@@ -111,7 +111,9 @@ void GP2040::setup() {
+ 	addons.LoadAddon(new BootselButtonAddon());
+ 	addons.LoadAddon(new DualDirectionalInput());
+ 	addons.LoadAddon(new FocusModeAddon());
+-	addons.LoadAddon(new I2CAnalog1115Input());
++	I2CAnalog1115Input* analog1115 = new I2CAnalog1115Input();
++	if (addons.LoadAddon(analog1115))
++		analog1115Input = analog1115;
+ 	addons.LoadAddon(new I2CAnalog1219Input());
+ 	addons.LoadAddon(new SPIAnalog1256Input());
+ 	addons.LoadAddon(new WiiExtensionInput());
+@@ -235,7 +237,7 @@ void GP2040::debounceGpioGetAll() {
+ 	while (debounceChange != 0) {
+ 		Pin_t pin = __builtin_ctzll(debounceChange);
+ 		Mask_t pin_mask = Mask_t{1} << pin;
+-		
++
+ 		// Allow debouncer to change state if button state changed and debounce delay threshold met
+ 		if ((now - gpioDebounceTime[pin]) >= debounceDelay) {
+ 			gamepad->debouncedGpio ^= pin_mask;
+@@ -284,6 +286,11 @@ void __not_in_flash_func(GP2040::run)() {
+ 				heTriggerAddon->configModeProcess();
+ 				processedGamepad->state.heTriggers = gamepad->state.heTriggers;
+ 			}
++			// Mando Pro: en modo web el mando no envia HID pero el menu no esta activo.
++			// Se sigue leyendo el ADS1115 para poder calibrar el centro de los sticks
++			// y verlos en vivo desde el configurador (/api/getStickRaw) sin pantalla.
++			if (analog1115Input)
++				analog1115Input->process();
+ 			inputDriver->process(gamepad);
+ 			rebootHotkeys.process(gamepad, configMode);
+ 			checkSaveRebootState();
+@@ -306,6 +313,9 @@ void __not_in_flash_func(GP2040::run)() {
+ 		// Copy Processed Gamepad for Core1 (race condition otherwise)
+ 		memcpy(&processedGamepad->state, &gamepad->state, sizeof(GamepadState));
+ 
++		// Mando Pro: navegar el menu no debe llegar al juego
++		if (gamepad->menuOpen) gamepad->clearState();
++
+ 		// Process Input Driver
+ 		bool processed = inputDriver->process(gamepad);
+ 
+@@ -324,7 +334,8 @@ void GP2040::getReinitGamepad(Gamepad * gamepad) {
+ 	GamepadOptions& gamepadOptions = Storage::getInstance().getGamepadOptions();
+ 
+ 	// Check if profile has changed since last reinit
+-	if (gamepad->lastReinitProfileNumber != gamepadOptions.profileNumber) {
++	if (gamepad->lastReinitProfileNumber != gamepadOptions.profileNumber || gamepad->remapPending) {
++		gamepad->remapPending = false;
+ 		uint32_t previousProfile = gamepad->lastReinitProfileNumber;
+ 		uint32_t currentProfile = gamepadOptions.profileNumber;
+ 
+@@ -353,7 +364,9 @@ void GP2040::getReinitGamepad(Gamepad * gamepad) {
+ 		gamepad->lastReinitProfileNumber = currentProfile;
+ 
+ 		// Trigger the profile change event now that reinit is complete
+-		EventManager::getInstance().triggerEvent(new GPProfileChangeEvent(previousProfile, currentProfile));
++		// (no si solo se reasigno un boton desde el menu: la pantalla rearmaria sus mapeos en pleno uso)
++		if (previousProfile != currentProfile)
++			EventManager::getInstance().triggerEvent(new GPProfileChangeEvent(previousProfile, currentProfile));
+ 	}
+ }
+ 
+@@ -590,6 +603,12 @@ void GP2040::checkProcessedState(const GamepadState& prevState, const GamepadSta
+ }
+ 
+ void GP2040::checkSaveRebootState() {
++	Gamepad* pad = Storage::getInstance().GetGamepad();
++	if (pad->factoryResetPending) {
++		pad->factoryResetPending = false;
++		Storage::getInstance().ResetSettings(); // borra y reinicia
++	}
++
+ 	if (saveRequested) {
+ 		saveRequested = false;
+ 		Storage::getInstance().save(forceSave);
+diff --git a/src/webconfig.cpp b/src/webconfig.cpp
+index a341773..5700f04 100644
+--- a/src/webconfig.cpp
++++ b/src/webconfig.cpp
+@@ -40,6 +40,8 @@
+ #include "advanced_socd.h"
+ #include "addons/input_macro.h"
+ #include "addons/he_trigger.h"
++#include "addons/i2canalog1115.h"
++#include "gamepad.h"
+ 
+ #define PATH_CGI_ACTION "/cgi/action"
+ 
+@@ -2487,6 +2489,17 @@ std::string setAddonOptions()
+     docToValue(analogADS1115Options.right_stick_deadzone_enabled, doc, "rightStickDeadzoneEnable");
+     docToValue(analogADS1115Options.leftStickDeadzone, doc, "leftStickDeadzone");
+     docToValue(analogADS1115Options.rightStickDeadzone, doc, "rightStickDeadzone");
++    // Mando Pro (menu en pantalla): exponer lo que el menu ya puede cambiar
++    docToValue(analogADS1115Options.invert_enabled, doc, "invertEnabled");
++    docToValue(analogADS1115Options.leftStickOuter, doc, "leftStickOuter");
++    docToValue(analogADS1115Options.rightStickOuter, doc, "rightStickOuter");
++    docToValue(analogADS1115Options.leftStickCurve, doc, "leftStickCurve");
++    docToValue(analogADS1115Options.rightStickCurve, doc, "rightStickCurve");
++    docToValue(analogADS1115Options.channel0Center, doc, "channel0Center");
++    docToValue(analogADS1115Options.channel1Center, doc, "channel1Center");
++    docToValue(analogADS1115Options.channel2Center, doc, "channel2Center");
++    docToValue(analogADS1115Options.channel3Center, doc, "channel3Center");
++    docToValue(analogADS1115Options.pollIntervalMs, doc, "pollIntervalMs");
+ 
+     AnalogADS1219Options& analogADS1219Options = Storage::getInstance().getAddonOptions().analogADS1219Options;
+     docToValue(analogADS1219Options.enabled, doc, "I2CAnalog1219InputEnabled");
+@@ -2996,6 +3009,17 @@ std::string getAddonOptions()
+     writeDoc(doc, "rightStickDeadzoneEnable", analogADS1115Options.right_stick_deadzone_enabled);
+     writeDoc(doc, "leftStickDeadzone", analogADS1115Options.leftStickDeadzone);
+     writeDoc(doc, "rightStickDeadzone", analogADS1115Options.rightStickDeadzone);
++    // Mando Pro (menu en pantalla): exponer lo que el menu ya puede cambiar
++    writeDoc(doc, "invertEnabled", analogADS1115Options.invert_enabled);
++    writeDoc(doc, "leftStickOuter", analogADS1115Options.leftStickOuter);
++    writeDoc(doc, "rightStickOuter", analogADS1115Options.rightStickOuter);
++    writeDoc(doc, "leftStickCurve", analogADS1115Options.leftStickCurve);
++    writeDoc(doc, "rightStickCurve", analogADS1115Options.rightStickCurve);
++    writeDoc(doc, "channel0Center", analogADS1115Options.channel0Center);
++    writeDoc(doc, "channel1Center", analogADS1115Options.channel1Center);
++    writeDoc(doc, "channel2Center", analogADS1115Options.channel2Center);
++    writeDoc(doc, "channel3Center", analogADS1115Options.channel3Center);
++    writeDoc(doc, "pollIntervalMs", analogADS1115Options.pollIntervalMs);
+ 
+     const ReverseOptions& reverseOptions = Storage::getInstance().getAddonOptions().reverseOptions;
+     writeDoc(doc, "reversePinLED", cleanPin(reverseOptions.ledPin));
+@@ -3443,6 +3467,23 @@ std::string getJoystickCenter2() {
+     return getJoystickCalibrationSample(options.analogAdc2PinX, options.analogAdc2PinY);
+ }
+ 
++// Mando Pro: lectura en vivo de los canales crudos del ADS1115 y de lo que llegaria
++// al PC con el centrado/rotacion actuales. Sin pantalla es la unica forma de calibrar.
++std::string getStickRaw() {
++    const size_t capacity = JSON_ARRAY_SIZE(4) + JSON_OBJECT_SIZE(24);
++    DynamicJsonDocument doc(capacity);
++    JsonArray raw = doc.createNestedArray("rawPins");
++    for (uint32_t i = 0; i < 4; i++)
++        raw.add(I2CAnalog1115Input::rawPins[i]);
++    const GamepadState& st = Storage::getInstance().GetGamepad()->state;
++    doc["lx"] = st.lx;
++    doc["ly"] = st.ly;
++    doc["rx"] = st.rx;
++    doc["ry"] = st.ry;
++    doc["success"] = true;
++    return serialize_json(doc);
++}
++
+ std::string getBoardDefinition() {
+     const size_t capacity = JSON_OBJECT_SIZE(100);
+     DynamicJsonDocument doc(capacity);
+@@ -3585,6 +3626,7 @@ static const std::pair<const char*, HandlerFuncPtr> handlerFuncs[] =
+     { "/api/getConfig", getConfig },
+     { "/api/getJoystickCenter", getJoystickCenter },
+     { "/api/getJoystickCenter2", getJoystickCenter2 },
++    { "/api/getStickRaw", getStickRaw },
+     { "/api/getBoardDefinition", getBoardDefinition },
+     { "/api/getBootModeOptions", getBootModeOptions },
+     { "/api/setBootModeOptions", setBootModeOptions },

@@ -1,0 +1,4 @@
+(fp_lib_table
+	(version 7)
+	(lib (name "MANDO_PRO_THT") (type "KiCad") (uri "${KIPRJMOD}/MANDO_PRO_THT.pretty") (options "") (descr "Huellas a medida del Mando Pro"))
+)

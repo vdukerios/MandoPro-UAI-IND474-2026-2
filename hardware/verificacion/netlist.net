@@ -1,0 +1,2903 @@
+(export
+	(version "E")
+	(design
+		(source "D:\\Archivos\\2026\\Segundo Semestre\\Dis. Prototipos\\Proyecto final\\PCB\\MANDO_PRO\\MANDO_PRO_THT\\MANDO_PRO_THT.kicad_sch")
+		(date "2026-10-23T17:23:18")
+		(tool "Eeschema 10.0.6")
+		(sheet
+			(number "1")
+			(name "/")
+			(tstamps "/")
+			(title_block
+				(title "MANDO PRO - gamepad USB-C con RP2350-Plus")
+				(company "IND 474 - Valentin, Antonio, Cristian, Goran")
+				(rev "1.0-THT")
+				(date "2026-10-23")
+				(source "MANDO_PRO_THT.kicad_sch")
+				(comment
+					(number "1")
+					(value "")
+				)
+				(comment
+					(number "2")
+					(value "")
+				)
+				(comment
+					(number "3")
+					(value "")
+				)
+				(comment
+					(number "4")
+					(value "")
+				)
+				(comment
+					(number "5")
+					(value "")
+				)
+				(comment
+					(number "6")
+					(value "")
+				)
+				(comment
+					(number "7")
+					(value "")
+				)
+				(comment
+					(number "8")
+					(value "")
+				)
+				(comment
+					(number "9")
+					(value "")
+				)
+			)
+		)
+	)
+	(components
+		(comp
+			(ref "DS1")
+			(value "OLED 0.96 SSD1306")
+			(footprint "MANDO_PRO_THT:OLED_SSD1306_0.96_I2C_25.3x26.1")
+			(description "Pantalla OLED 0.96 I2C (modulo 25.3 x 26.1 mm): GND, VCC, SCL, SDA")
+			(fields
+				(field
+					(name "Footprint") "MANDO_PRO_THT:OLED_SSD1306_0.96_I2C_25.3x26.1")
+				(field
+					(name "Datasheet")
+				)
+				(field
+					(name "Description") "Pantalla OLED 0.96 I2C (modulo 25.3 x 26.1 mm): GND, VCC, SCL, SDA")
+			)
+			(libsource
+				(lib "MANDO_PRO_THT")
+				(part "OLED_I2C_4pin")
+				(description "Modulo OLED 0.96 pulgadas, SSD1306, I2C, cabezal GND VCC SCL SDA")
+			)
+			(property
+				(name "Sheetname")
+				(value "MANDO_PRO_THT")
+			)
+			(property
+				(name "Sheetfile")
+				(value "MANDO_PRO_THT.kicad_sch")
+			)
+			(sheetpath
+				(names "/")
+				(tstamps "/")
+			)
+			(tstamps "ea9653a9-f80d-5ca6-90ec-9f415f6531ed")
+			(units
+				(unit
+					(name "A")
+					(pins
+						(pin
+							(num "1")
+						)
+						(pin
+							(num "2")
+						)
+						(pin
+							(num "3")
+						)
+						(pin
+							(num "4")
+						)
+					)
+				)
+			)
+		)
+		(comp
+			(ref "H1")
+			(value "M2.5")
+			(footprint "MountingHole:MountingHole_2.7mm_M2.5")
+			(description "Agujero de tornillo M2.5 sin cobre, poste de la carcasa")
+			(fields
+				(field
+					(name "Footprint") "MountingHole:MountingHole_2.7mm_M2.5")
+				(field
+					(name "Datasheet")
+				)
+				(field
+					(name "Description") "Agujero de tornillo M2.5 sin cobre, poste de la carcasa")
+			)
+			(libsource
+				(lib "Mechanical")
+				(part "MountingHole")
+				(description "Mounting Hole without connection")
+			)
+			(property
+				(name "Sheetname")
+				(value "MANDO_PRO_THT")
+			)
+			(property
+				(name "Sheetfile")
+				(value "MANDO_PRO_THT.kicad_sch")
+			)
+			(property
+				(name "exclude_from_bom")
+			)
+			(property
+				(name "ki_keywords")
+				(value "mounting hole")
+			)
+			(property
+				(name "ki_fp_filters")
+				(value "MountingHole*")
+			)
+			(sheetpath
+				(names "/")
+				(tstamps "/")
+			)
+			(tstamps "2c8d1702-de8f-57f6-865d-4ec9fe605893")
+			(units
+				(unit
+					(name "A")
+					(pins)
+				)
+			)
+		)
+		(comp
+			(ref "H2")
+			(value "M2.5")
+			(footprint "MountingHole:MountingHole_2.7mm_M2.5")
+			(description "Agujero de tornillo M2.5 sin cobre, poste de la carcasa")
+			(fields
+				(field
+					(name "Footprint") "MountingHole:MountingHole_2.7mm_M2.5")
+				(field
+					(name "Datasheet")
+				)
+				(field
+					(name "Description") "Agujero de tornillo M2.5 sin cobre, poste de la carcasa")
+			)
+			(libsource
+				(lib "Mechanical")
+				(part "MountingHole")
+				(description "Mounting Hole without connection")
+			)
+			(property
+				(name "Sheetname")
+				(value "MANDO_PRO_THT")
+			)
+			(property
+				(name "Sheetfile")
+				(value "MANDO_PRO_THT.kicad_sch")
+			)
+			(property
+				(name "exclude_from_bom")
+			)
+			(property
+				(name "ki_keywords")
+				(value "mounting hole")
+			)
+			(property
+				(name "ki_fp_filters")
+				(value "MountingHole*")
+			)
+			(sheetpath
+				(names "/")
+				(tstamps "/")
+			)
+			(tstamps "5f6ded34-4dd9-561a-a0ea-380c8a9baa2b")
+			(units
+				(unit
+					(name "A")
+					(pins)
+				)
+			)
+		)
+		(comp
+			(ref "H3")
+			(value "M2.5")
+			(footprint "MountingHole:MountingHole_2.7mm_M2.5")
+			(description "Agujero de tornillo M2.5 sin cobre, poste de la carcasa")
+			(fields
+				(field
+					(name "Footprint") "MountingHole:MountingHole_2.7mm_M2.5")
+				(field
+					(name "Datasheet")
+				)
+				(field
+					(name "Description") "Agujero de tornillo M2.5 sin cobre, poste de la carcasa")
+			)
+			(libsource
+				(lib "Mechanical")
+				(part "MountingHole")
+				(description "Mounting Hole without connection")
+			)
+			(property
+				(name "Sheetname")
+				(value "MANDO_PRO_THT")
+			)
+			(property
+				(name "Sheetfile")
+				(value "MANDO_PRO_THT.kicad_sch")
+			)
+			(property
+				(name "exclude_from_bom")
+			)
+			(property
+				(name "ki_keywords")
+				(value "mounting hole")
+			)
+			(property
+				(name "ki_fp_filters")
+				(value "MountingHole*")
+			)
+			(sheetpath
+				(names "/")
+				(tstamps "/")
+			)
+			(tstamps "f9fd53c1-14c9-5857-981b-2af3d53edeaf")
+			(units
+				(unit
+					(name "A")
+					(pins)
+				)
+			)
+		)
+		(comp
+			(ref "H4")
+			(value "M2.5")
+			(footprint "MountingHole:MountingHole_2.7mm_M2.5")
+			(description "Agujero de tornillo M2.5 sin cobre, poste de la carcasa")
+			(fields
+				(field
+					(name "Footprint") "MountingHole:MountingHole_2.7mm_M2.5")
+				(field
+					(name "Datasheet")
+				)
+				(field
+					(name "Description") "Agujero de tornillo M2.5 sin cobre, poste de la carcasa")
+			)
+			(libsource
+				(lib "Mechanical")
+				(part "MountingHole")
+				(description "Mounting Hole without connection")
+			)
+			(property
+				(name "Sheetname")
+				(value "MANDO_PRO_THT")
+			)
+			(property
+				(name "Sheetfile")
+				(value "MANDO_PRO_THT.kicad_sch")
+			)
+			(property
+				(name "exclude_from_bom")
+			)
+			(property
+				(name "ki_keywords")
+				(value "mounting hole")
+			)
+			(property
+				(name "ki_fp_filters")
+				(value "MountingHole*")
+			)
+			(sheetpath
+				(names "/")
+				(tstamps "/")
+			)
+			(tstamps "74ec887e-e8c0-57d0-bafd-064ca98770c1")
+			(units
+				(unit
+					(name "A")
+					(pins)
+				)
+			)
+		)
+		(comp
+			(ref "H5")
+			(value "M2.5")
+			(footprint "MountingHole:MountingHole_2.7mm_M2.5")
+			(description "Agujero de tornillo M2.5 sin cobre, poste de la carcasa")
+			(fields
+				(field
+					(name "Footprint") "MountingHole:MountingHole_2.7mm_M2.5")
+				(field
+					(name "Datasheet")
+				)
+				(field
+					(name "Description") "Agujero de tornillo M2.5 sin cobre, poste de la carcasa")
+			)
+			(libsource
+				(lib "Mechanical")
+				(part "MountingHole")
+				(description "Mounting Hole without connection")
+			)
+			(property
+				(name "Sheetname")
+				(value "MANDO_PRO_THT")
+			)
+			(property
+				(name "Sheetfile")
+				(value "MANDO_PRO_THT.kicad_sch")
+			)
+			(property
+				(name "exclude_from_bom")
+			)
+			(property
+				(name "ki_keywords")
+				(value "mounting hole")
+			)
+			(property
+				(name "ki_fp_filters")
+				(value "MountingHole*")
+			)
+			(sheetpath
+				(names "/")
+				(tstamps "/")
+			)
+			(tstamps "15dbb9cd-c18b-587b-8b82-dd9566b24a75")
+			(units
+				(unit
+					(name "A")
+					(pins)
+				)
+			)
+		)
+		(comp
+			(ref "H6")
+			(value "M2.5")
+			(footprint "MountingHole:MountingHole_2.7mm_M2.5")
+			(description "Agujero de tornillo M2.5 sin cobre, poste de la carcasa")
+			(fields
+				(field
+					(name "Footprint") "MountingHole:MountingHole_2.7mm_M2.5")
+				(field
+					(name "Datasheet")
+				)
+				(field
+					(name "Description") "Agujero de tornillo M2.5 sin cobre, poste de la carcasa")
+			)
+			(libsource
+				(lib "Mechanical")
+				(part "MountingHole")
+				(description "Mounting Hole without connection")
+			)
+			(property
+				(name "Sheetname")
+				(value "MANDO_PRO_THT")
+			)
+			(property
+				(name "Sheetfile")
+				(value "MANDO_PRO_THT.kicad_sch")
+			)
+			(property
+				(name "exclude_from_bom")
+			)
+			(property
+				(name "ki_keywords")
+				(value "mounting hole")
+			)
+			(property
+				(name "ki_fp_filters")
+				(value "MountingHole*")
+			)
+			(sheetpath
+				(names "/")
+				(tstamps "/")
+			)
+			(tstamps "9d93591d-df14-5b61-958e-c27d499e8b75")
+			(units
+				(unit
+					(name "A")
+					(pins)
+				)
+			)
+		)
+		(comp
+			(ref "JA1")
+			(value "ADS1115 modulo 25x9")
+			(footprint "MANDO_PRO_THT:ADS1115_Modulo_25x9_Header")
+			(description "Conversor ADS1115: modulo de 10 pines (VDD GND SCL SDA ADDR ALRT A0 A1 A2 A3) enchufado a la placa, direccion 0x48 (ADDR a GND)")
+			(fields
+				(field
+					(name "Footprint") "MANDO_PRO_THT:ADS1115_Modulo_25x9_Header")
+				(field
+					(name "Datasheet")
+				)
+				(field
+					(name "Description") "Conversor ADS1115: modulo de 10 pines (VDD GND SCL SDA ADDR ALRT A0 A1 A2 A3) enchufado a la placa, direccion 0x48 (ADDR a GND)")
+			)
+			(libsource
+				(lib "Connector_Generic")
+				(part "Conn_01x10")
+				(description "Generic connector, single row, 01x10, script generated (kicad-library-utils/schlib/autogen/connector/)")
+			)
+			(property
+				(name "Sheetname")
+				(value "MANDO_PRO_THT")
+			)
+			(property
+				(name "Sheetfile")
+				(value "MANDO_PRO_THT.kicad_sch")
+			)
+			(property
+				(name "ki_keywords")
+				(value "connector")
+			)
+			(property
+				(name "ki_fp_filters")
+				(value "Connector*:*_1x??_*")
+			)
+			(sheetpath
+				(names "/")
+				(tstamps "/")
+			)
+			(tstamps "71f7314f-98d3-5375-9a5e-e5358415fd7b")
+			(units
+				(unit
+					(name "A")
+					(pins
+						(pin
+							(num "1")
+						)
+						(pin
+							(num "2")
+						)
+						(pin
+							(num "3")
+						)
+						(pin
+							(num "4")
+						)
+						(pin
+							(num "5")
+						)
+						(pin
+							(num "6")
+						)
+						(pin
+							(num "7")
+						)
+						(pin
+							(num "8")
+						)
+						(pin
+							(num "9")
+						)
+						(pin
+							(num "10")
+						)
+					)
+				)
+			)
+		)
+		(comp
+			(ref "JS1")
+			(value "L-STICK KY-023")
+			(footprint "MANDO_PRO_THT:PinHeader_1x05_P2.54mm_Vertical_Pad1.8")
+			(description "Cabezal al modulo KY-023 izquierdo: GND, 3V3, VRx, VRy, SW")
+			(fields
+				(field
+					(name "Footprint") "MANDO_PRO_THT:PinHeader_1x05_P2.54mm_Vertical_Pad1.8")
+				(field
+					(name "Datasheet")
+				)
+				(field
+					(name "Description") "Cabezal al modulo KY-023 izquierdo: GND, 3V3, VRx, VRy, SW")
+			)
+			(libsource
+				(lib "Connector_Generic")
+				(part "Conn_01x05")
+				(description "Generic connector, single row, 01x05, script generated (kicad-library-utils/schlib/autogen/connector/)")
+			)
+			(property
+				(name "Sheetname")
+				(value "MANDO_PRO_THT")
+			)
+			(property
+				(name "Sheetfile")
+				(value "MANDO_PRO_THT.kicad_sch")
+			)
+			(property
+				(name "ki_keywords")
+				(value "connector")
+			)
+			(property
+				(name "ki_fp_filters")
+				(value "Connector*:*_1x??_*")
+			)
+			(sheetpath
+				(names "/")
+				(tstamps "/")
+			)
+			(tstamps "6811ba7f-190b-51e5-b455-77cfdd27720a")
+			(units
+				(unit
+					(name "A")
+					(pins
+						(pin
+							(num "1")
+						)
+						(pin
+							(num "2")
+						)
+						(pin
+							(num "3")
+						)
+						(pin
+							(num "4")
+						)
+						(pin
+							(num "5")
+						)
+					)
+				)
+			)
+		)
+		(comp
+			(ref "JS2")
+			(value "R-STICK KY-023")
+			(footprint "MANDO_PRO_THT:PinHeader_1x05_P2.54mm_Vertical_Pad1.8")
+			(description "Cabezal al modulo KY-023 derecho: GND, 3V3, VRx, VRy, SW")
+			(fields
+				(field
+					(name "Footprint") "MANDO_PRO_THT:PinHeader_1x05_P2.54mm_Vertical_Pad1.8")
+				(field
+					(name "Datasheet")
+				)
+				(field
+					(name "Description") "Cabezal al modulo KY-023 derecho: GND, 3V3, VRx, VRy, SW")
+			)
+			(libsource
+				(lib "Connector_Generic")
+				(part "Conn_01x05")
+				(description "Generic connector, single row, 01x05, script generated (kicad-library-utils/schlib/autogen/connector/)")
+			)
+			(property
+				(name "Sheetname")
+				(value "MANDO_PRO_THT")
+			)
+			(property
+				(name "Sheetfile")
+				(value "MANDO_PRO_THT.kicad_sch")
+			)
+			(property
+				(name "ki_keywords")
+				(value "connector")
+			)
+			(property
+				(name "ki_fp_filters")
+				(value "Connector*:*_1x??_*")
+			)
+			(sheetpath
+				(names "/")
+				(tstamps "/")
+			)
+			(tstamps "5f9a2a0d-d1c7-5e53-a6a9-40ce06e38253")
+			(units
+				(unit
+					(name "A")
+					(pins
+						(pin
+							(num "1")
+						)
+						(pin
+							(num "2")
+						)
+						(pin
+							(num "3")
+						)
+						(pin
+							(num "4")
+						)
+						(pin
+							(num "5")
+						)
+					)
+				)
+			)
+		)
+		(comp
+			(ref "R1")
+			(value "4k7")
+			(footprint "Resistor_THT:R_Axial_DIN0204_L3.6mm_D1.6mm_P5.08mm_Horizontal")
+			(description "Pull-up SDA de la pantalla (se sueldan siempre; en paralelo con las del modulo)")
+			(fields
+				(field
+					(name "Footprint") "Resistor_THT:R_Axial_DIN0204_L3.6mm_D1.6mm_P5.08mm_Horizontal")
+				(field
+					(name "Datasheet")
+				)
+				(field
+					(name "Description") "Pull-up SDA de la pantalla (se sueldan siempre; en paralelo con las del modulo)")
+			)
+			(libsource
+				(lib "Device")
+				(part "R")
+				(description "Resistor")
+			)
+			(property
+				(name "Sheetname")
+				(value "MANDO_PRO_THT")
+			)
+			(property
+				(name "Sheetfile")
+				(value "MANDO_PRO_THT.kicad_sch")
+			)
+			(property
+				(name "ki_keywords")
+				(value "R res resistor")
+			)
+			(property
+				(name "ki_fp_filters")
+				(value "R_*")
+			)
+			(sheetpath
+				(names "/")
+				(tstamps "/")
+			)
+			(tstamps "e177b030-aee6-5f52-b2ec-71b312f8c7db")
+			(units
+				(unit
+					(name "A")
+					(pins
+						(pin
+							(num "1")
+						)
+						(pin
+							(num "2")
+						)
+					)
+				)
+			)
+		)
+		(comp
+			(ref "R2")
+			(value "4k7")
+			(footprint "Resistor_THT:R_Axial_DIN0204_L3.6mm_D1.6mm_P5.08mm_Horizontal")
+			(description "Pull-up SCL pantalla (se sueldan siempre; en paralelo con las del modulo)")
+			(fields
+				(field
+					(name "Footprint") "Resistor_THT:R_Axial_DIN0204_L3.6mm_D1.6mm_P5.08mm_Horizontal")
+				(field
+					(name "Datasheet")
+				)
+				(field
+					(name "Description") "Pull-up SCL pantalla (se sueldan siempre; en paralelo con las del modulo)")
+			)
+			(libsource
+				(lib "Device")
+				(part "R")
+				(description "Resistor")
+			)
+			(property
+				(name "Sheetname")
+				(value "MANDO_PRO_THT")
+			)
+			(property
+				(name "Sheetfile")
+				(value "MANDO_PRO_THT.kicad_sch")
+			)
+			(property
+				(name "ki_keywords")
+				(value "R res resistor")
+			)
+			(property
+				(name "ki_fp_filters")
+				(value "R_*")
+			)
+			(sheetpath
+				(names "/")
+				(tstamps "/")
+			)
+			(tstamps "4020ce7f-6ff5-5f3d-a7bd-e4494a771dfe")
+			(units
+				(unit
+					(name "A")
+					(pins
+						(pin
+							(num "1")
+						)
+						(pin
+							(num "2")
+						)
+					)
+				)
+			)
+		)
+		(comp
+			(ref "R3")
+			(value "4k7")
+			(footprint "Resistor_THT:R_Axial_DIN0204_L3.6mm_D1.6mm_P5.08mm_Horizontal")
+			(description "Pull-up SDA del bus del conversor (U3/U2/modulo)")
+			(fields
+				(field
+					(name "Footprint") "Resistor_THT:R_Axial_DIN0204_L3.6mm_D1.6mm_P5.08mm_Horizontal")
+				(field
+					(name "Datasheet")
+				)
+				(field
+					(name "Description") "Pull-up SDA del bus del conversor (U3/U2/modulo)")
+			)
+			(libsource
+				(lib "Device")
+				(part "R")
+				(description "Resistor")
+			)
+			(property
+				(name "Sheetname")
+				(value "MANDO_PRO_THT")
+			)
+			(property
+				(name "Sheetfile")
+				(value "MANDO_PRO_THT.kicad_sch")
+			)
+			(property
+				(name "ki_keywords")
+				(value "R res resistor")
+			)
+			(property
+				(name "ki_fp_filters")
+				(value "R_*")
+			)
+			(sheetpath
+				(names "/")
+				(tstamps "/")
+			)
+			(tstamps "c817eb83-6f96-545d-b293-a3d385a34397")
+			(units
+				(unit
+					(name "A")
+					(pins
+						(pin
+							(num "1")
+						)
+						(pin
+							(num "2")
+						)
+					)
+				)
+			)
+		)
+		(comp
+			(ref "R4")
+			(value "4k7")
+			(footprint "Resistor_THT:R_Axial_DIN0204_L3.6mm_D1.6mm_P5.08mm_Horizontal")
+			(description "Pull-up SCL del bus del conversor (U3/U2/modulo)")
+			(fields
+				(field
+					(name "Footprint") "Resistor_THT:R_Axial_DIN0204_L3.6mm_D1.6mm_P5.08mm_Horizontal")
+				(field
+					(name "Datasheet")
+				)
+				(field
+					(name "Description") "Pull-up SCL del bus del conversor (U3/U2/modulo)")
+			)
+			(libsource
+				(lib "Device")
+				(part "R")
+				(description "Resistor")
+			)
+			(property
+				(name "Sheetname")
+				(value "MANDO_PRO_THT")
+			)
+			(property
+				(name "Sheetfile")
+				(value "MANDO_PRO_THT.kicad_sch")
+			)
+			(property
+				(name "ki_keywords")
+				(value "R res resistor")
+			)
+			(property
+				(name "ki_fp_filters")
+				(value "R_*")
+			)
+			(sheetpath
+				(names "/")
+				(tstamps "/")
+			)
+			(tstamps "580495de-153f-54ed-99c3-bfa0e33c6d3d")
+			(units
+				(unit
+					(name "A")
+					(pins
+						(pin
+							(num "1")
+						)
+						(pin
+							(num "2")
+						)
+					)
+				)
+			)
+		)
+		(comp
+			(ref "SW1")
+			(value "TACT_6x6")
+			(footprint "MANDO_PRO_THT:SW_PUSH_6mm_Diagonal")
+			(description "Boton UP: pad 1 (arriba-izq) a BTN_UP, pad 2 (abajo-der) a GND, conexion en diagonal")
+			(fields
+				(field
+					(name "Footprint") "MANDO_PRO_THT:SW_PUSH_6mm_Diagonal")
+				(field
+					(name "Datasheet")
+				)
+				(field
+					(name "Description") "Boton UP: pad 1 (arriba-izq) a BTN_UP, pad 2 (abajo-der) a GND, conexion en diagonal")
+			)
+			(libsource
+				(lib "Switch")
+				(part "SW_Push")
+				(description "Push button switch, generic, two pins")
+			)
+			(property
+				(name "Sheetname")
+				(value "MANDO_PRO_THT")
+			)
+			(property
+				(name "Sheetfile")
+				(value "MANDO_PRO_THT.kicad_sch")
+			)
+			(property
+				(name "ki_keywords")
+				(value "switch normally-open pushbutton push-button")
+			)
+			(sheetpath
+				(names "/")
+				(tstamps "/")
+			)
+			(tstamps "b2313053-00be-5594-9c87-753d580404c2")
+			(units
+				(unit
+					(name "A")
+					(pins
+						(pin
+							(num "1")
+						)
+						(pin
+							(num "2")
+						)
+					)
+				)
+			)
+		)
+		(comp
+			(ref "SW2")
+			(value "TACT_6x6")
+			(footprint "MANDO_PRO_THT:SW_PUSH_6mm_Diagonal")
+			(description "Boton DOWN: pad 1 (arriba-izq) a BTN_DOWN, pad 2 (abajo-der) a GND, conexion en diagonal")
+			(fields
+				(field
+					(name "Footprint") "MANDO_PRO_THT:SW_PUSH_6mm_Diagonal")
+				(field
+					(name "Datasheet")
+				)
+				(field
+					(name "Description") "Boton DOWN: pad 1 (arriba-izq) a BTN_DOWN, pad 2 (abajo-der) a GND, conexion en diagonal")
+			)
+			(libsource
+				(lib "Switch")
+				(part "SW_Push")
+				(description "Push button switch, generic, two pins")
+			)
+			(property
+				(name "Sheetname")
+				(value "MANDO_PRO_THT")
+			)
+			(property
+				(name "Sheetfile")
+				(value "MANDO_PRO_THT.kicad_sch")
+			)
+			(property
+				(name "ki_keywords")
+				(value "switch normally-open pushbutton push-button")
+			)
+			(sheetpath
+				(names "/")
+				(tstamps "/")
+			)
+			(tstamps "29e7a3ae-b82d-5ea6-a32e-50be122f2d93")
+			(units
+				(unit
+					(name "A")
+					(pins
+						(pin
+							(num "1")
+						)
+						(pin
+							(num "2")
+						)
+					)
+				)
+			)
+		)
+		(comp
+			(ref "SW3")
+			(value "TACT_6x6")
+			(footprint "MANDO_PRO_THT:SW_PUSH_6mm_Diagonal")
+			(description "Boton LEFT: pad 1 (arriba-izq) a BTN_LEFT, pad 2 (abajo-der) a GND, conexion en diagonal")
+			(fields
+				(field
+					(name "Footprint") "MANDO_PRO_THT:SW_PUSH_6mm_Diagonal")
+				(field
+					(name "Datasheet")
+				)
+				(field
+					(name "Description") "Boton LEFT: pad 1 (arriba-izq) a BTN_LEFT, pad 2 (abajo-der) a GND, conexion en diagonal")
+			)
+			(libsource
+				(lib "Switch")
+				(part "SW_Push")
+				(description "Push button switch, generic, two pins")
+			)
+			(property
+				(name "Sheetname")
+				(value "MANDO_PRO_THT")
+			)
+			(property
+				(name "Sheetfile")
+				(value "MANDO_PRO_THT.kicad_sch")
+			)
+			(property
+				(name "ki_keywords")
+				(value "switch normally-open pushbutton push-button")
+			)
+			(sheetpath
+				(names "/")
+				(tstamps "/")
+			)
+			(tstamps "ec760f6f-46b7-5157-a604-6a49a4b741c1")
+			(units
+				(unit
+					(name "A")
+					(pins
+						(pin
+							(num "1")
+						)
+						(pin
+							(num "2")
+						)
+					)
+				)
+			)
+		)
+		(comp
+			(ref "SW4")
+			(value "TACT_6x6")
+			(footprint "MANDO_PRO_THT:SW_PUSH_6mm_Diagonal")
+			(description "Boton RIGHT: pad 1 (arriba-izq) a BTN_RIGHT, pad 2 (abajo-der) a GND, conexion en diagonal")
+			(fields
+				(field
+					(name "Footprint") "MANDO_PRO_THT:SW_PUSH_6mm_Diagonal")
+				(field
+					(name "Datasheet")
+				)
+				(field
+					(name "Description") "Boton RIGHT: pad 1 (arriba-izq) a BTN_RIGHT, pad 2 (abajo-der) a GND, conexion en diagonal")
+			)
+			(libsource
+				(lib "Switch")
+				(part "SW_Push")
+				(description "Push button switch, generic, two pins")
+			)
+			(property
+				(name "Sheetname")
+				(value "MANDO_PRO_THT")
+			)
+			(property
+				(name "Sheetfile")
+				(value "MANDO_PRO_THT.kicad_sch")
+			)
+			(property
+				(name "ki_keywords")
+				(value "switch normally-open pushbutton push-button")
+			)
+			(sheetpath
+				(names "/")
+				(tstamps "/")
+			)
+			(tstamps "c2af64a4-419c-59f9-8732-00db1a6ab274")
+			(units
+				(unit
+					(name "A")
+					(pins
+						(pin
+							(num "1")
+						)
+						(pin
+							(num "2")
+						)
+					)
+				)
+			)
+		)
+		(comp
+			(ref "SW5")
+			(value "TACT_6x6")
+			(footprint "MANDO_PRO_THT:SW_PUSH_6mm_Diagonal")
+			(description "Boton A: pad 1 (arriba-izq) a BTN_A, pad 2 (abajo-der) a GND, conexion en diagonal")
+			(fields
+				(field
+					(name "Footprint") "MANDO_PRO_THT:SW_PUSH_6mm_Diagonal")
+				(field
+					(name "Datasheet")
+				)
+				(field
+					(name "Description") "Boton A: pad 1 (arriba-izq) a BTN_A, pad 2 (abajo-der) a GND, conexion en diagonal")
+			)
+			(libsource
+				(lib "Switch")
+				(part "SW_Push")
+				(description "Push button switch, generic, two pins")
+			)
+			(property
+				(name "Sheetname")
+				(value "MANDO_PRO_THT")
+			)
+			(property
+				(name "Sheetfile")
+				(value "MANDO_PRO_THT.kicad_sch")
+			)
+			(property
+				(name "ki_keywords")
+				(value "switch normally-open pushbutton push-button")
+			)
+			(sheetpath
+				(names "/")
+				(tstamps "/")
+			)
+			(tstamps "28382341-3d64-5d33-b54a-cbdf012fda1a")
+			(units
+				(unit
+					(name "A")
+					(pins
+						(pin
+							(num "1")
+						)
+						(pin
+							(num "2")
+						)
+					)
+				)
+			)
+		)
+		(comp
+			(ref "SW6")
+			(value "TACT_6x6")
+			(footprint "MANDO_PRO_THT:SW_PUSH_6mm_Diagonal")
+			(description "Boton B: pad 1 (arriba-izq) a BTN_B, pad 2 (abajo-der) a GND, conexion en diagonal")
+			(fields
+				(field
+					(name "Footprint") "MANDO_PRO_THT:SW_PUSH_6mm_Diagonal")
+				(field
+					(name "Datasheet")
+				)
+				(field
+					(name "Description") "Boton B: pad 1 (arriba-izq) a BTN_B, pad 2 (abajo-der) a GND, conexion en diagonal")
+			)
+			(libsource
+				(lib "Switch")
+				(part "SW_Push")
+				(description "Push button switch, generic, two pins")
+			)
+			(property
+				(name "Sheetname")
+				(value "MANDO_PRO_THT")
+			)
+			(property
+				(name "Sheetfile")
+				(value "MANDO_PRO_THT.kicad_sch")
+			)
+			(property
+				(name "ki_keywords")
+				(value "switch normally-open pushbutton push-button")
+			)
+			(sheetpath
+				(names "/")
+				(tstamps "/")
+			)
+			(tstamps "ea2b67a9-7621-5bf3-92de-04ba7aaffcb2")
+			(units
+				(unit
+					(name "A")
+					(pins
+						(pin
+							(num "1")
+						)
+						(pin
+							(num "2")
+						)
+					)
+				)
+			)
+		)
+		(comp
+			(ref "SW7")
+			(value "TACT_6x6")
+			(footprint "MANDO_PRO_THT:SW_PUSH_6mm_Diagonal")
+			(description "Boton X: pad 1 (arriba-izq) a BTN_X, pad 2 (abajo-der) a GND, conexion en diagonal")
+			(fields
+				(field
+					(name "Footprint") "MANDO_PRO_THT:SW_PUSH_6mm_Diagonal")
+				(field
+					(name "Datasheet")
+				)
+				(field
+					(name "Description") "Boton X: pad 1 (arriba-izq) a BTN_X, pad 2 (abajo-der) a GND, conexion en diagonal")
+			)
+			(libsource
+				(lib "Switch")
+				(part "SW_Push")
+				(description "Push button switch, generic, two pins")
+			)
+			(property
+				(name "Sheetname")
+				(value "MANDO_PRO_THT")
+			)
+			(property
+				(name "Sheetfile")
+				(value "MANDO_PRO_THT.kicad_sch")
+			)
+			(property
+				(name "ki_keywords")
+				(value "switch normally-open pushbutton push-button")
+			)
+			(sheetpath
+				(names "/")
+				(tstamps "/")
+			)
+			(tstamps "63c0fd43-b869-5988-90b2-7898727246ab")
+			(units
+				(unit
+					(name "A")
+					(pins
+						(pin
+							(num "1")
+						)
+						(pin
+							(num "2")
+						)
+					)
+				)
+			)
+		)
+		(comp
+			(ref "SW8")
+			(value "TACT_6x6")
+			(footprint "MANDO_PRO_THT:SW_PUSH_6mm_Diagonal")
+			(description "Boton Y: pad 1 (arriba-izq) a BTN_Y, pad 2 (abajo-der) a GND, conexion en diagonal")
+			(fields
+				(field
+					(name "Footprint") "MANDO_PRO_THT:SW_PUSH_6mm_Diagonal")
+				(field
+					(name "Datasheet")
+				)
+				(field
+					(name "Description") "Boton Y: pad 1 (arriba-izq) a BTN_Y, pad 2 (abajo-der) a GND, conexion en diagonal")
+			)
+			(libsource
+				(lib "Switch")
+				(part "SW_Push")
+				(description "Push button switch, generic, two pins")
+			)
+			(property
+				(name "Sheetname")
+				(value "MANDO_PRO_THT")
+			)
+			(property
+				(name "Sheetfile")
+				(value "MANDO_PRO_THT.kicad_sch")
+			)
+			(property
+				(name "ki_keywords")
+				(value "switch normally-open pushbutton push-button")
+			)
+			(sheetpath
+				(names "/")
+				(tstamps "/")
+			)
+			(tstamps "a115fb04-6ede-5fc3-9c2c-20dbab2f274a")
+			(units
+				(unit
+					(name "A")
+					(pins
+						(pin
+							(num "1")
+						)
+						(pin
+							(num "2")
+						)
+					)
+				)
+			)
+		)
+		(comp
+			(ref "SW9")
+			(value "TACT_6x6")
+			(footprint "MANDO_PRO_THT:SW_PUSH_6mm_Diagonal")
+			(description "Boton SELECT: pad 1 (arriba-izq) a BTN_SELECT, pad 2 (abajo-der) a GND, conexion en diagonal")
+			(fields
+				(field
+					(name "Footprint") "MANDO_PRO_THT:SW_PUSH_6mm_Diagonal")
+				(field
+					(name "Datasheet")
+				)
+				(field
+					(name "Description") "Boton SELECT: pad 1 (arriba-izq) a BTN_SELECT, pad 2 (abajo-der) a GND, conexion en diagonal")
+			)
+			(libsource
+				(lib "Switch")
+				(part "SW_Push")
+				(description "Push button switch, generic, two pins")
+			)
+			(property
+				(name "Sheetname")
+				(value "MANDO_PRO_THT")
+			)
+			(property
+				(name "Sheetfile")
+				(value "MANDO_PRO_THT.kicad_sch")
+			)
+			(property
+				(name "ki_keywords")
+				(value "switch normally-open pushbutton push-button")
+			)
+			(sheetpath
+				(names "/")
+				(tstamps "/")
+			)
+			(tstamps "cdda09d8-e5f1-5509-9a52-0c139896fa9a")
+			(units
+				(unit
+					(name "A")
+					(pins
+						(pin
+							(num "1")
+						)
+						(pin
+							(num "2")
+						)
+					)
+				)
+			)
+		)
+		(comp
+			(ref "SW10")
+			(value "TACT_6x6")
+			(footprint "MANDO_PRO_THT:SW_PUSH_6mm_Diagonal")
+			(description "Boton HOME: pad 1 (arriba-izq) a BTN_HOME, pad 2 (abajo-der) a GND, conexion en diagonal")
+			(fields
+				(field
+					(name "Footprint") "MANDO_PRO_THT:SW_PUSH_6mm_Diagonal")
+				(field
+					(name "Datasheet")
+				)
+				(field
+					(name "Description") "Boton HOME: pad 1 (arriba-izq) a BTN_HOME, pad 2 (abajo-der) a GND, conexion en diagonal")
+			)
+			(libsource
+				(lib "Switch")
+				(part "SW_Push")
+				(description "Push button switch, generic, two pins")
+			)
+			(property
+				(name "Sheetname")
+				(value "MANDO_PRO_THT")
+			)
+			(property
+				(name "Sheetfile")
+				(value "MANDO_PRO_THT.kicad_sch")
+			)
+			(property
+				(name "ki_keywords")
+				(value "switch normally-open pushbutton push-button")
+			)
+			(sheetpath
+				(names "/")
+				(tstamps "/")
+			)
+			(tstamps "dfbe6d1c-55e5-57a2-86fc-f458aa41896e")
+			(units
+				(unit
+					(name "A")
+					(pins
+						(pin
+							(num "1")
+						)
+						(pin
+							(num "2")
+						)
+					)
+				)
+			)
+		)
+		(comp
+			(ref "SW11")
+			(value "TACT_6x6")
+			(footprint "MANDO_PRO_THT:SW_PUSH_6mm_Diagonal")
+			(description "Boton START: pad 1 (arriba-izq) a BTN_START, pad 2 (abajo-der) a GND, conexion en diagonal")
+			(fields
+				(field
+					(name "Footprint") "MANDO_PRO_THT:SW_PUSH_6mm_Diagonal")
+				(field
+					(name "Datasheet")
+				)
+				(field
+					(name "Description") "Boton START: pad 1 (arriba-izq) a BTN_START, pad 2 (abajo-der) a GND, conexion en diagonal")
+			)
+			(libsource
+				(lib "Switch")
+				(part "SW_Push")
+				(description "Push button switch, generic, two pins")
+			)
+			(property
+				(name "Sheetname")
+				(value "MANDO_PRO_THT")
+			)
+			(property
+				(name "Sheetfile")
+				(value "MANDO_PRO_THT.kicad_sch")
+			)
+			(property
+				(name "ki_keywords")
+				(value "switch normally-open pushbutton push-button")
+			)
+			(sheetpath
+				(names "/")
+				(tstamps "/")
+			)
+			(tstamps "6cb2dbad-117a-52ab-a560-a72263c9f849")
+			(units
+				(unit
+					(name "A")
+					(pins
+						(pin
+							(num "1")
+						)
+						(pin
+							(num "2")
+						)
+					)
+				)
+			)
+		)
+		(comp
+			(ref "SW12")
+			(value "TACT_angulo_recto")
+			(footprint "MANDO_PRO_THT:SW_Hombro_AnguloRecto")
+			(description "Boton LB de angulo recto, huella a medida con las medidas de Valentin")
+			(fields
+				(field
+					(name "Footprint") "MANDO_PRO_THT:SW_Hombro_AnguloRecto")
+				(field
+					(name "Datasheet")
+				)
+				(field
+					(name "Description") "Boton LB de angulo recto, huella a medida con las medidas de Valentin")
+			)
+			(libsource
+				(lib "Switch")
+				(part "SW_Push")
+				(description "Push button switch, generic, two pins")
+			)
+			(property
+				(name "Sheetname")
+				(value "MANDO_PRO_THT")
+			)
+			(property
+				(name "Sheetfile")
+				(value "MANDO_PRO_THT.kicad_sch")
+			)
+			(property
+				(name "ki_keywords")
+				(value "switch normally-open pushbutton push-button")
+			)
+			(sheetpath
+				(names "/")
+				(tstamps "/")
+			)
+			(tstamps "d2404686-b91a-5cb4-a8f0-e5c1a213626c")
+			(units
+				(unit
+					(name "A")
+					(pins
+						(pin
+							(num "1")
+						)
+						(pin
+							(num "2")
+						)
+					)
+				)
+			)
+		)
+		(comp
+			(ref "SW13")
+			(value "TACT_angulo_recto")
+			(footprint "MANDO_PRO_THT:SW_Hombro_AnguloRecto")
+			(description "Boton RB de angulo recto, huella a medida con las medidas de Valentin")
+			(fields
+				(field
+					(name "Footprint") "MANDO_PRO_THT:SW_Hombro_AnguloRecto")
+				(field
+					(name "Datasheet")
+				)
+				(field
+					(name "Description") "Boton RB de angulo recto, huella a medida con las medidas de Valentin")
+			)
+			(libsource
+				(lib "Switch")
+				(part "SW_Push")
+				(description "Push button switch, generic, two pins")
+			)
+			(property
+				(name "Sheetname")
+				(value "MANDO_PRO_THT")
+			)
+			(property
+				(name "Sheetfile")
+				(value "MANDO_PRO_THT.kicad_sch")
+			)
+			(property
+				(name "ki_keywords")
+				(value "switch normally-open pushbutton push-button")
+			)
+			(sheetpath
+				(names "/")
+				(tstamps "/")
+			)
+			(tstamps "5f4d8059-597c-5270-8626-a3414984a886")
+			(units
+				(unit
+					(name "A")
+					(pins
+						(pin
+							(num "1")
+						)
+						(pin
+							(num "2")
+						)
+					)
+				)
+			)
+		)
+		(comp
+			(ref "U1")
+			(value "RP2350-Plus")
+			(footprint "MANDO_PRO_THT:RP2350_Plus_THT")
+			(description "Waveshare RP2350-Plus con cabezales soldados (agujero pasante), cara inferior, USB-C hacia +x")
+			(fields
+				(field
+					(name "Footprint") "MANDO_PRO_THT:RP2350_Plus_THT")
+				(field
+					(name "Datasheet")
+				)
+				(field
+					(name "Description") "Waveshare RP2350-Plus con cabezales soldados (agujero pasante), cara inferior, USB-C hacia +x")
+			)
+			(libsource
+				(lib "MANDO_PRO_THT")
+				(part "RP2350_Plus")
+				(description "Waveshare RP2350-Plus (RP2350A, USB-C, 3.3 V), mismo orden de pines que la Raspberry Pi Pico")
+			)
+			(property
+				(name "Sheetname")
+				(value "MANDO_PRO_THT")
+			)
+			(property
+				(name "Sheetfile")
+				(value "MANDO_PRO_THT.kicad_sch")
+			)
+			(sheetpath
+				(names "/")
+				(tstamps "/")
+			)
+			(tstamps "1cb5f543-e481-57f9-9f69-e27d56032b50")
+			(units
+				(unit
+					(name "A")
+					(pins
+						(pin
+							(num "1")
+						)
+						(pin
+							(num "2")
+						)
+						(pin
+							(num "3")
+						)
+						(pin
+							(num "4")
+						)
+						(pin
+							(num "5")
+						)
+						(pin
+							(num "6")
+						)
+						(pin
+							(num "7")
+						)
+						(pin
+							(num "8")
+						)
+						(pin
+							(num "9")
+						)
+						(pin
+							(num "10")
+						)
+						(pin
+							(num "11")
+						)
+						(pin
+							(num "12")
+						)
+						(pin
+							(num "13")
+						)
+						(pin
+							(num "14")
+						)
+						(pin
+							(num "15")
+						)
+						(pin
+							(num "16")
+						)
+						(pin
+							(num "17")
+						)
+						(pin
+							(num "18")
+						)
+						(pin
+							(num "19")
+						)
+						(pin
+							(num "20")
+						)
+						(pin
+							(num "40")
+						)
+						(pin
+							(num "39")
+						)
+						(pin
+							(num "38")
+						)
+						(pin
+							(num "37")
+						)
+						(pin
+							(num "36")
+						)
+						(pin
+							(num "35")
+						)
+						(pin
+							(num "34")
+						)
+						(pin
+							(num "33")
+						)
+						(pin
+							(num "32")
+						)
+						(pin
+							(num "31")
+						)
+						(pin
+							(num "30")
+						)
+						(pin
+							(num "29")
+						)
+						(pin
+							(num "28")
+						)
+						(pin
+							(num "27")
+						)
+						(pin
+							(num "26")
+						)
+						(pin
+							(num "25")
+						)
+						(pin
+							(num "24")
+						)
+						(pin
+							(num "23")
+						)
+						(pin
+							(num "22")
+						)
+						(pin
+							(num "21")
+						)
+					)
+				)
+			)
+		)
+	)
+	(groups)
+	(variants)
+	(libparts
+		(libpart
+			(lib "Connector_Generic")
+			(part "Conn_01x05")
+			(description "Generic connector, single row, 01x05, script generated (kicad-library-utils/schlib/autogen/connector/)")
+			(footprints
+				(fp "Connector*:*_1x??_*")
+			)
+			(fields
+				(field
+					(name "Reference") "J")
+				(field
+					(name "Value") "Conn_01x05")
+				(field
+					(name "Footprint")
+				)
+				(field
+					(name "Datasheet")
+				)
+				(field
+					(name "Description") "Generic connector, single row, 01x05, script generated (kicad-library-utils/schlib/autogen/connector/)")
+			)
+			(pins
+				(pin
+					(num "1")
+					(name "Pin_1")
+					(type "passive")
+				)
+				(pin
+					(num "2")
+					(name "Pin_2")
+					(type "passive")
+				)
+				(pin
+					(num "3")
+					(name "Pin_3")
+					(type "passive")
+				)
+				(pin
+					(num "4")
+					(name "Pin_4")
+					(type "passive")
+				)
+				(pin
+					(num "5")
+					(name "Pin_5")
+					(type "passive")
+				)
+			)
+		)
+		(libpart
+			(lib "Connector_Generic")
+			(part "Conn_01x10")
+			(description "Generic connector, single row, 01x10, script generated (kicad-library-utils/schlib/autogen/connector/)")
+			(footprints
+				(fp "Connector*:*_1x??_*")
+			)
+			(fields
+				(field
+					(name "Reference") "J")
+				(field
+					(name "Value") "Conn_01x10")
+				(field
+					(name "Footprint")
+				)
+				(field
+					(name "Datasheet")
+				)
+				(field
+					(name "Description") "Generic connector, single row, 01x10, script generated (kicad-library-utils/schlib/autogen/connector/)")
+			)
+			(pins
+				(pin
+					(num "1")
+					(name "Pin_1")
+					(type "passive")
+				)
+				(pin
+					(num "2")
+					(name "Pin_2")
+					(type "passive")
+				)
+				(pin
+					(num "3")
+					(name "Pin_3")
+					(type "passive")
+				)
+				(pin
+					(num "4")
+					(name "Pin_4")
+					(type "passive")
+				)
+				(pin
+					(num "5")
+					(name "Pin_5")
+					(type "passive")
+				)
+				(pin
+					(num "6")
+					(name "Pin_6")
+					(type "passive")
+				)
+				(pin
+					(num "7")
+					(name "Pin_7")
+					(type "passive")
+				)
+				(pin
+					(num "8")
+					(name "Pin_8")
+					(type "passive")
+				)
+				(pin
+					(num "9")
+					(name "Pin_9")
+					(type "passive")
+				)
+				(pin
+					(num "10")
+					(name "Pin_10")
+					(type "passive")
+				)
+			)
+		)
+		(libpart
+			(lib "Device")
+			(part "R")
+			(description "Resistor")
+			(footprints
+				(fp "R_*")
+			)
+			(fields
+				(field
+					(name "Reference") "R")
+				(field
+					(name "Value") "R")
+				(field
+					(name "Footprint")
+				)
+				(field
+					(name "Datasheet")
+				)
+				(field
+					(name "Description") "Resistor")
+			)
+			(pins
+				(pin
+					(num "1")
+					(name "")
+					(type "passive")
+				)
+				(pin
+					(num "2")
+					(name "")
+					(type "passive")
+				)
+			)
+		)
+		(libpart
+			(lib "MANDO_PRO_THT")
+			(part "OLED_I2C_4pin")
+			(description "Modulo OLED 0.96 pulgadas, SSD1306, I2C, cabezal GND VCC SCL SDA")
+			(fields
+				(field
+					(name "Reference") "DS")
+				(field
+					(name "Value") "OLED 0.96 SSD1306")
+				(field
+					(name "Footprint") "MANDO_PRO_THT:OLED_SSD1306_0.96_I2C_25.3x26.1")
+				(field
+					(name "Datasheet")
+				)
+				(field
+					(name "Description") "Modulo OLED 0.96 pulgadas, SSD1306, I2C, cabezal GND VCC SCL SDA")
+			)
+			(pins
+				(pin
+					(num "1")
+					(name "GND")
+					(type "power_in")
+				)
+				(pin
+					(num "2")
+					(name "VCC")
+					(type "power_in")
+				)
+				(pin
+					(num "3")
+					(name "SCL")
+					(type "input")
+				)
+				(pin
+					(num "4")
+					(name "SDA")
+					(type "bidirectional")
+				)
+			)
+		)
+		(libpart
+			(lib "MANDO_PRO_THT")
+			(part "RP2350_Plus")
+			(description "Waveshare RP2350-Plus (RP2350A, USB-C, 3.3 V), mismo orden de pines que la Raspberry Pi Pico")
+			(fields
+				(field
+					(name "Reference") "U")
+				(field
+					(name "Value") "RP2350-Plus")
+				(field
+					(name "Footprint") "MANDO_PRO_THT:RP2350_Plus_THT")
+				(field
+					(name "Datasheet")
+				)
+				(field
+					(name "Description") "Waveshare RP2350-Plus (RP2350A, USB-C, 3.3 V), mismo orden de pines que la Raspberry Pi Pico")
+			)
+			(pins
+				(pin
+					(num "1")
+					(name "GP0")
+					(type "bidirectional")
+				)
+				(pin
+					(num "2")
+					(name "GP1")
+					(type "bidirectional")
+				)
+				(pin
+					(num "3")
+					(name "GND")
+					(type "power_in")
+				)
+				(pin
+					(num "4")
+					(name "GP2")
+					(type "bidirectional")
+				)
+				(pin
+					(num "5")
+					(name "GP3")
+					(type "bidirectional")
+				)
+				(pin
+					(num "6")
+					(name "GP4")
+					(type "bidirectional")
+				)
+				(pin
+					(num "7")
+					(name "GP5")
+					(type "bidirectional")
+				)
+				(pin
+					(num "8")
+					(name "GND")
+					(type "power_in")
+				)
+				(pin
+					(num "9")
+					(name "GP6")
+					(type "bidirectional")
+				)
+				(pin
+					(num "10")
+					(name "GP7")
+					(type "bidirectional")
+				)
+				(pin
+					(num "11")
+					(name "GP8")
+					(type "bidirectional")
+				)
+				(pin
+					(num "12")
+					(name "GP9")
+					(type "bidirectional")
+				)
+				(pin
+					(num "13")
+					(name "GND")
+					(type "power_in")
+				)
+				(pin
+					(num "14")
+					(name "GP10")
+					(type "bidirectional")
+				)
+				(pin
+					(num "15")
+					(name "GP11")
+					(type "bidirectional")
+				)
+				(pin
+					(num "16")
+					(name "GP12")
+					(type "bidirectional")
+				)
+				(pin
+					(num "17")
+					(name "GP13")
+					(type "bidirectional")
+				)
+				(pin
+					(num "18")
+					(name "GND")
+					(type "power_in")
+				)
+				(pin
+					(num "19")
+					(name "GP14")
+					(type "bidirectional")
+				)
+				(pin
+					(num "20")
+					(name "GP15")
+					(type "bidirectional")
+				)
+				(pin
+					(num "21")
+					(name "GP16")
+					(type "bidirectional")
+				)
+				(pin
+					(num "22")
+					(name "GP17")
+					(type "bidirectional")
+				)
+				(pin
+					(num "23")
+					(name "GND")
+					(type "power_in")
+				)
+				(pin
+					(num "24")
+					(name "GP18")
+					(type "bidirectional")
+				)
+				(pin
+					(num "25")
+					(name "GP19")
+					(type "bidirectional")
+				)
+				(pin
+					(num "26")
+					(name "GP20")
+					(type "bidirectional")
+				)
+				(pin
+					(num "27")
+					(name "GP21")
+					(type "bidirectional")
+				)
+				(pin
+					(num "28")
+					(name "GND")
+					(type "power_in")
+				)
+				(pin
+					(num "29")
+					(name "GP22")
+					(type "bidirectional")
+				)
+				(pin
+					(num "30")
+					(name "RUN")
+					(type "passive")
+				)
+				(pin
+					(num "31")
+					(name "GP26")
+					(type "bidirectional")
+				)
+				(pin
+					(num "32")
+					(name "GP27")
+					(type "bidirectional")
+				)
+				(pin
+					(num "33")
+					(name "AGND")
+					(type "power_in")
+				)
+				(pin
+					(num "34")
+					(name "GP28")
+					(type "bidirectional")
+				)
+				(pin
+					(num "35")
+					(name "ADC_VREF")
+					(type "passive")
+				)
+				(pin
+					(num "36")
+					(name "3V3")
+					(type "power_out")
+				)
+				(pin
+					(num "37")
+					(name "3V3_EN")
+					(type "passive")
+				)
+				(pin
+					(num "38")
+					(name "GND")
+					(type "power_in")
+				)
+				(pin
+					(num "39")
+					(name "VSYS")
+					(type "passive")
+				)
+				(pin
+					(num "40")
+					(name "VBUS")
+					(type "passive")
+				)
+			)
+		)
+		(libpart
+			(lib "Mechanical")
+			(part "MountingHole")
+			(description "Mounting Hole without connection")
+			(footprints
+				(fp "MountingHole*")
+			)
+			(fields
+				(field
+					(name "Reference") "H")
+				(field
+					(name "Value") "MountingHole")
+				(field
+					(name "Footprint")
+				)
+				(field
+					(name "Datasheet")
+				)
+				(field
+					(name "Description") "Mounting Hole without connection")
+			)
+		)
+		(libpart
+			(lib "Switch")
+			(part "SW_Push")
+			(description "Push button switch, generic, two pins")
+			(fields
+				(field
+					(name "Reference") "SW")
+				(field
+					(name "Value") "SW_Push")
+				(field
+					(name "Footprint")
+				)
+				(field
+					(name "Datasheet")
+				)
+				(field
+					(name "Description") "Push button switch, generic, two pins")
+			)
+			(pins
+				(pin
+					(num "1")
+					(name "1")
+					(type "passive")
+				)
+				(pin
+					(num "2")
+					(name "2")
+					(type "passive")
+				)
+			)
+		)
+	)
+	(libraries
+		(library
+			(logical "Connector_Generic")
+			(uri "${KICAD10_SYMBOL_DIR}/Connector_Generic.kicad_sym")
+		)
+		(library
+			(logical "Device")
+			(uri "${KICAD10_SYMBOL_DIR}/Device.kicad_sym")
+		)
+		(library
+			(logical "MANDO_PRO_THT")
+			(uri "${KIPRJMOD}/MANDO_PRO_THT.kicad_sym")
+		)
+		(library
+			(logical "Mechanical")
+			(uri "${KICAD10_SYMBOL_DIR}/Mechanical.kicad_sym")
+		)
+		(library
+			(logical "Switch")
+			(uri "${KICAD10_SYMBOL_DIR}/Switch.kicad_sym")
+		)
+	)
+	(nets
+		(net
+			(code "1")
+			(name "+3V3")
+			(class "Power")
+			(node
+				(ref "DS1")
+				(pin "2")
+				(pinfunction "VCC_2")
+				(pintype "power_in")
+			)
+			(node
+				(ref "JA1")
+				(pin "1")
+				(pinfunction "Pin_1_1")
+				(pintype "passive")
+			)
+			(node
+				(ref "JS1")
+				(pin "2")
+				(pinfunction "Pin_2_2")
+				(pintype "passive")
+			)
+			(node
+				(ref "JS2")
+				(pin "2")
+				(pinfunction "Pin_2_2")
+				(pintype "passive")
+			)
+			(node
+				(ref "R1")
+				(pin "1")
+				(pintype "passive")
+			)
+			(node
+				(ref "R2")
+				(pin "1")
+				(pintype "passive")
+			)
+			(node
+				(ref "R3")
+				(pin "1")
+				(pintype "passive")
+			)
+			(node
+				(ref "R4")
+				(pin "1")
+				(pintype "passive")
+			)
+			(node
+				(ref "U1")
+				(pin "36")
+				(pinfunction "3V3_36")
+				(pintype "power_out")
+			)
+		)
+		(net
+			(code "2")
+			(name "/ADC_RDY")
+			(class "Default")
+			(node
+				(ref "JA1")
+				(pin "6")
+				(pinfunction "Pin_6_6")
+				(pintype "passive")
+			)
+			(node
+				(ref "U1")
+				(pin "12")
+				(pinfunction "GP9_12")
+				(pintype "bidirectional")
+			)
+		)
+		(net
+			(code "3")
+			(name "/ADC_SCL")
+			(class "Default")
+			(node
+				(ref "JA1")
+				(pin "3")
+				(pinfunction "Pin_3_3")
+				(pintype "passive")
+			)
+			(node
+				(ref "R4")
+				(pin "2")
+				(pintype "passive")
+			)
+			(node
+				(ref "U1")
+				(pin "10")
+				(pinfunction "GP7_10")
+				(pintype "bidirectional")
+			)
+		)
+		(net
+			(code "4")
+			(name "/ADC_SDA")
+			(class "Default")
+			(node
+				(ref "JA1")
+				(pin "4")
+				(pinfunction "Pin_4_4")
+				(pintype "passive")
+			)
+			(node
+				(ref "R3")
+				(pin "2")
+				(pintype "passive")
+			)
+			(node
+				(ref "U1")
+				(pin "9")
+				(pinfunction "GP6_9")
+				(pintype "bidirectional")
+			)
+		)
+		(net
+			(code "5")
+			(name "/BTN_A")
+			(class "Default")
+			(node
+				(ref "SW5")
+				(pin "1")
+				(pinfunction "1_1")
+				(pintype "passive")
+			)
+			(node
+				(ref "U1")
+				(pin "1")
+				(pinfunction "GP0_1")
+				(pintype "bidirectional")
+			)
+		)
+		(net
+			(code "6")
+			(name "/BTN_B")
+			(class "Default")
+			(node
+				(ref "SW6")
+				(pin "1")
+				(pinfunction "1_1")
+				(pintype "passive")
+			)
+			(node
+				(ref "U1")
+				(pin "4")
+				(pinfunction "GP2_4")
+				(pintype "bidirectional")
+			)
+		)
+		(net
+			(code "7")
+			(name "/BTN_DOWN")
+			(class "Default")
+			(node
+				(ref "SW2")
+				(pin "1")
+				(pinfunction "1_1")
+				(pintype "passive")
+			)
+			(node
+				(ref "U1")
+				(pin "16")
+				(pinfunction "GP12_16")
+				(pintype "bidirectional")
+			)
+		)
+		(net
+			(code "8")
+			(name "/BTN_HOME")
+			(class "Default")
+			(node
+				(ref "SW10")
+				(pin "1")
+				(pinfunction "1_1")
+				(pintype "passive")
+			)
+			(node
+				(ref "U1")
+				(pin "11")
+				(pinfunction "GP8_11")
+				(pintype "bidirectional")
+			)
+		)
+		(net
+			(code "9")
+			(name "/BTN_L3")
+			(class "Default")
+			(node
+				(ref "JS1")
+				(pin "5")
+				(pinfunction "Pin_5_5")
+				(pintype "passive")
+			)
+			(node
+				(ref "U1")
+				(pin "20")
+				(pinfunction "GP15_20")
+				(pintype "bidirectional")
+			)
+		)
+		(net
+			(code "10")
+			(name "/BTN_LB")
+			(class "Default")
+			(node
+				(ref "SW12")
+				(pin "1")
+				(pinfunction "1_1")
+				(pintype "passive")
+			)
+			(node
+				(ref "U1")
+				(pin "21")
+				(pinfunction "GP16_21")
+				(pintype "bidirectional")
+			)
+		)
+		(net
+			(code "11")
+			(name "/BTN_LEFT")
+			(class "Default")
+			(node
+				(ref "SW3")
+				(pin "1")
+				(pinfunction "1_1")
+				(pintype "passive")
+			)
+			(node
+				(ref "U1")
+				(pin "19")
+				(pinfunction "GP14_19")
+				(pintype "bidirectional")
+			)
+		)
+		(net
+			(code "12")
+			(name "/BTN_R3")
+			(class "Default")
+			(node
+				(ref "JS2")
+				(pin "5")
+				(pinfunction "Pin_5_5")
+				(pintype "passive")
+			)
+			(node
+				(ref "U1")
+				(pin "6")
+				(pinfunction "GP4_6")
+				(pintype "bidirectional")
+			)
+		)
+		(net
+			(code "13")
+			(name "/BTN_RB")
+			(class "Default")
+			(node
+				(ref "SW13")
+				(pin "1")
+				(pinfunction "1_1")
+				(pintype "passive")
+			)
+			(node
+				(ref "U1")
+				(pin "34")
+				(pinfunction "GP28_34")
+				(pintype "bidirectional")
+			)
+		)
+		(net
+			(code "14")
+			(name "/BTN_RIGHT")
+			(class "Default")
+			(node
+				(ref "SW4")
+				(pin "1")
+				(pinfunction "1_1")
+				(pintype "passive")
+			)
+			(node
+				(ref "U1")
+				(pin "15")
+				(pinfunction "GP11_15")
+				(pintype "bidirectional")
+			)
+		)
+		(net
+			(code "15")
+			(name "/BTN_SELECT")
+			(class "Default")
+			(node
+				(ref "SW9")
+				(pin "1")
+				(pinfunction "1_1")
+				(pintype "passive")
+			)
+			(node
+				(ref "U1")
+				(pin "14")
+				(pinfunction "GP10_14")
+				(pintype "bidirectional")
+			)
+		)
+		(net
+			(code "16")
+			(name "/BTN_START")
+			(class "Default")
+			(node
+				(ref "SW11")
+				(pin "1")
+				(pinfunction "1_1")
+				(pintype "passive")
+			)
+			(node
+				(ref "U1")
+				(pin "7")
+				(pinfunction "GP5_7")
+				(pintype "bidirectional")
+			)
+		)
+		(net
+			(code "17")
+			(name "/BTN_UP")
+			(class "Default")
+			(node
+				(ref "SW1")
+				(pin "1")
+				(pinfunction "1_1")
+				(pintype "passive")
+			)
+			(node
+				(ref "U1")
+				(pin "17")
+				(pinfunction "GP13_17")
+				(pintype "bidirectional")
+			)
+		)
+		(net
+			(code "18")
+			(name "/BTN_X")
+			(class "Default")
+			(node
+				(ref "SW7")
+				(pin "1")
+				(pinfunction "1_1")
+				(pintype "passive")
+			)
+			(node
+				(ref "U1")
+				(pin "2")
+				(pinfunction "GP1_2")
+				(pintype "bidirectional")
+			)
+		)
+		(net
+			(code "19")
+			(name "/BTN_Y")
+			(class "Default")
+			(node
+				(ref "SW8")
+				(pin "1")
+				(pinfunction "1_1")
+				(pintype "passive")
+			)
+			(node
+				(ref "U1")
+				(pin "5")
+				(pinfunction "GP3_5")
+				(pintype "bidirectional")
+			)
+		)
+		(net
+			(code "20")
+			(name "/OLED_SCL")
+			(class "Default")
+			(node
+				(ref "DS1")
+				(pin "3")
+				(pinfunction "SCL_3")
+				(pintype "input")
+			)
+			(node
+				(ref "R2")
+				(pin "2")
+				(pintype "passive")
+			)
+			(node
+				(ref "U1")
+				(pin "27")
+				(pinfunction "GP21_27")
+				(pintype "bidirectional")
+			)
+		)
+		(net
+			(code "21")
+			(name "/OLED_SDA")
+			(class "Default")
+			(node
+				(ref "DS1")
+				(pin "4")
+				(pinfunction "SDA_4")
+				(pintype "bidirectional")
+			)
+			(node
+				(ref "R1")
+				(pin "2")
+				(pintype "passive")
+			)
+			(node
+				(ref "U1")
+				(pin "26")
+				(pinfunction "GP20_26")
+				(pintype "bidirectional")
+			)
+		)
+		(net
+			(code "22")
+			(name "/STK_L_X")
+			(class "Default")
+			(node
+				(ref "JA1")
+				(pin "7")
+				(pinfunction "Pin_7_7")
+				(pintype "passive")
+			)
+			(node
+				(ref "JS1")
+				(pin "3")
+				(pinfunction "Pin_3_3")
+				(pintype "passive")
+			)
+		)
+		(net
+			(code "23")
+			(name "/STK_L_Y")
+			(class "Default")
+			(node
+				(ref "JA1")
+				(pin "8")
+				(pinfunction "Pin_8_8")
+				(pintype "passive")
+			)
+			(node
+				(ref "JS1")
+				(pin "4")
+				(pinfunction "Pin_4_4")
+				(pintype "passive")
+			)
+		)
+		(net
+			(code "24")
+			(name "/STK_R_X")
+			(class "Default")
+			(node
+				(ref "JA1")
+				(pin "9")
+				(pinfunction "Pin_9_9")
+				(pintype "passive")
+			)
+			(node
+				(ref "JS2")
+				(pin "3")
+				(pinfunction "Pin_3_3")
+				(pintype "passive")
+			)
+		)
+		(net
+			(code "25")
+			(name "/STK_R_Y")
+			(class "Default")
+			(node
+				(ref "JA1")
+				(pin "10")
+				(pinfunction "Pin_10_10")
+				(pintype "passive")
+			)
+			(node
+				(ref "JS2")
+				(pin "4")
+				(pinfunction "Pin_4_4")
+				(pintype "passive")
+			)
+		)
+		(net
+			(code "26")
+			(name "GND")
+			(class "Default")
+			(node
+				(ref "DS1")
+				(pin "1")
+				(pinfunction "GND_1")
+				(pintype "power_in")
+			)
+			(node
+				(ref "JA1")
+				(pin "2")
+				(pinfunction "Pin_2_2")
+				(pintype "passive")
+			)
+			(node
+				(ref "JA1")
+				(pin "5")
+				(pinfunction "Pin_5_5")
+				(pintype "passive")
+			)
+			(node
+				(ref "JS1")
+				(pin "1")
+				(pinfunction "Pin_1_1")
+				(pintype "passive")
+			)
+			(node
+				(ref "JS2")
+				(pin "1")
+				(pinfunction "Pin_1_1")
+				(pintype "passive")
+			)
+			(node
+				(ref "SW1")
+				(pin "2")
+				(pinfunction "2_2")
+				(pintype "passive")
+			)
+			(node
+				(ref "SW10")
+				(pin "2")
+				(pinfunction "2_2")
+				(pintype "passive")
+			)
+			(node
+				(ref "SW11")
+				(pin "2")
+				(pinfunction "2_2")
+				(pintype "passive")
+			)
+			(node
+				(ref "SW12")
+				(pin "2")
+				(pinfunction "2_2")
+				(pintype "passive")
+			)
+			(node
+				(ref "SW13")
+				(pin "2")
+				(pinfunction "2_2")
+				(pintype "passive")
+			)
+			(node
+				(ref "SW2")
+				(pin "2")
+				(pinfunction "2_2")
+				(pintype "passive")
+			)
+			(node
+				(ref "SW3")
+				(pin "2")
+				(pinfunction "2_2")
+				(pintype "passive")
+			)
+			(node
+				(ref "SW4")
+				(pin "2")
+				(pinfunction "2_2")
+				(pintype "passive")
+			)
+			(node
+				(ref "SW5")
+				(pin "2")
+				(pinfunction "2_2")
+				(pintype "passive")
+			)
+			(node
+				(ref "SW6")
+				(pin "2")
+				(pinfunction "2_2")
+				(pintype "passive")
+			)
+			(node
+				(ref "SW7")
+				(pin "2")
+				(pinfunction "2_2")
+				(pintype "passive")
+			)
+			(node
+				(ref "SW8")
+				(pin "2")
+				(pinfunction "2_2")
+				(pintype "passive")
+			)
+			(node
+				(ref "SW9")
+				(pin "2")
+				(pinfunction "2_2")
+				(pintype "passive")
+			)
+			(node
+				(ref "U1")
+				(pin "13")
+				(pinfunction "GND_13")
+				(pintype "power_in")
+			)
+			(node
+				(ref "U1")
+				(pin "18")
+				(pinfunction "GND_18")
+				(pintype "power_in")
+			)
+			(node
+				(ref "U1")
+				(pin "23")
+				(pinfunction "GND_23")
+				(pintype "power_in")
+			)
+			(node
+				(ref "U1")
+				(pin "28")
+				(pinfunction "GND_28")
+				(pintype "power_in")
+			)
+			(node
+				(ref "U1")
+				(pin "3")
+				(pinfunction "GND_3")
+				(pintype "power_in")
+			)
+			(node
+				(ref "U1")
+				(pin "33")
+				(pinfunction "AGND_33")
+				(pintype "power_in")
+			)
+			(node
+				(ref "U1")
+				(pin "38")
+				(pinfunction "GND_38")
+				(pintype "power_in")
+			)
+			(node
+				(ref "U1")
+				(pin "8")
+				(pinfunction "GND_8")
+				(pintype "power_in")
+			)
+		)
+		(net
+			(code "27")
+			(name "unconnected-(U1-3V3_EN-Pad37)")
+			(class "Default")
+			(node
+				(ref "U1")
+				(pin "37")
+				(pinfunction "3V3_EN_37")
+				(pintype "passive+no_connect")
+			)
+		)
+		(net
+			(code "28")
+			(name "unconnected-(U1-ADC_VREF-Pad35)")
+			(class "Default")
+			(node
+				(ref "U1")
+				(pin "35")
+				(pinfunction "ADC_VREF_35")
+				(pintype "passive+no_connect")
+			)
+		)
+		(net
+			(code "29")
+			(name "unconnected-(U1-GP17-Pad22)")
+			(class "Default")
+			(node
+				(ref "U1")
+				(pin "22")
+				(pinfunction "GP17_22")
+				(pintype "bidirectional+no_connect")
+			)
+		)
+		(net
+			(code "30")
+			(name "unconnected-(U1-GP18-Pad24)")
+			(class "Default")
+			(node
+				(ref "U1")
+				(pin "24")
+				(pinfunction "GP18_24")
+				(pintype "bidirectional+no_connect")
+			)
+		)
+		(net
+			(code "31")
+			(name "unconnected-(U1-GP19-Pad25)")
+			(class "Default")
+			(node
+				(ref "U1")
+				(pin "25")
+				(pinfunction "GP19_25")
+				(pintype "bidirectional+no_connect")
+			)
+		)
+		(net
+			(code "32")
+			(name "unconnected-(U1-GP22-Pad29)")
+			(class "Default")
+			(node
+				(ref "U1")
+				(pin "29")
+				(pinfunction "GP22_29")
+				(pintype "bidirectional+no_connect")
+			)
+		)
+		(net
+			(code "33")
+			(name "unconnected-(U1-GP26-Pad31)")
+			(class "Default")
+			(node
+				(ref "U1")
+				(pin "31")
+				(pinfunction "GP26_31")
+				(pintype "bidirectional+no_connect")
+			)
+		)
+		(net
+			(code "34")
+			(name "unconnected-(U1-GP27-Pad32)")
+			(class "Default")
+			(node
+				(ref "U1")
+				(pin "32")
+				(pinfunction "GP27_32")
+				(pintype "bidirectional+no_connect")
+			)
+		)
+		(net
+			(code "35")
+			(name "unconnected-(U1-RUN-Pad30)")
+			(class "Default")
+			(node
+				(ref "U1")
+				(pin "30")
+				(pinfunction "RUN_30")
+				(pintype "passive+no_connect")
+			)
+		)
+		(net
+			(code "36")
+			(name "unconnected-(U1-VBUS-Pad40)")
+			(class "Default")
+			(node
+				(ref "U1")
+				(pin "40")
+				(pinfunction "VBUS_40")
+				(pintype "passive+no_connect")
+			)
+		)
+		(net
+			(code "37")
+			(name "unconnected-(U1-VSYS-Pad39)")
+			(class "Default")
+			(node
+				(ref "U1")
+				(pin "39")
+				(pinfunction "VSYS_39")
+				(pintype "passive+no_connect")
+			)
+		)
+	)
+)

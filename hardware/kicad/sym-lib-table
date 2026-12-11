@@ -1,0 +1,4 @@
+(sym_lib_table
+	(version 7)
+	(lib (name "MANDO_PRO_THT") (type "KiCad") (uri "${KIPRJMOD}/MANDO_PRO_THT.kicad_sym") (options "") (descr "Simbolos a medida del Mando Pro"))
+)

@@ -1,0 +1,712 @@
+{
+    "$schema": "https://schemas.kicad.org/drc.v1.json",
+    "coordinate_units": "mm",
+    "date": "2026-10-23T17:24:35",
+    "ignored_checks": [
+        {
+            "description": "Footprint has no courtyard defined",
+            "key": "missing_courtyard"
+        },
+        {
+            "description": "Track endpoint not centered on via",
+            "key": "track_not_centered_on_via"
+        },
+        {
+            "description": "Tuning profile track geometries",
+            "key": "tuning_profile_track_geometries"
+        },
+        {
+            "description": "Footprint doesn't match symbol's footprint filters",
+            "key": "footprint_filters_mismatch"
+        },
+        {
+            "description": "Footprint component type doesn't match footprint pads",
+            "key": "footprint_type_mismatch"
+        }
+    ],
+    "included_severities": [
+        "error",
+        "warning",
+        "exclusion"
+    ],
+    "kicad_version": "10.0.6",
+    "schematic_parity": [],
+    "source": "MANDO_PRO_THT.kicad_pcb",
+    "unconnected_items": [],
+    "violations": [
+        {
+            "description": "PTH inside courtyard",
+            "items": [
+                {
+                    "description": "Pad PTH 4 [/BTN_B] de U1",
+                    "pos": {
+                        "x": 71.01,
+                        "y": 29.89
+                    },
+                    "uuid": "ca73b776-5204-4115-b50b-ac8df963fe2d"
+                },
+                {
+                    "description": "Huella DS1",
+                    "pos": {
+                        "x": 54.69,
+                        "y": 6.5
+                    },
+                    "uuid": "610285c0-3c10-483c-8143-8fe9d06d1bbc"
+                }
+            ],
+            "severity": "warning",
+            "type": "pth_inside_courtyard"
+        },
+        {
+            "description": "PTH inside courtyard",
+            "items": [
+                {
+                    "description": "Pad PTH 5 [/BTN_Y] de U1",
+                    "pos": {
+                        "x": 68.47,
+                        "y": 29.89
+                    },
+                    "uuid": "fdcbc5dd-2fab-4b4b-917c-14e9ccca5abc"
+                },
+                {
+                    "description": "Huella DS1",
+                    "pos": {
+                        "x": 54.69,
+                        "y": 6.5
+                    },
+                    "uuid": "610285c0-3c10-483c-8143-8fe9d06d1bbc"
+                }
+            ],
+            "severity": "warning",
+            "type": "pth_inside_courtyard"
+        },
+        {
+            "description": "PTH inside courtyard",
+            "items": [
+                {
+                    "description": "Pad PTH 6 [/BTN_R3] de U1",
+                    "pos": {
+                        "x": 65.93,
+                        "y": 29.89
+                    },
+                    "uuid": "a366396c-55d7-4e63-a0a2-d87b902fb059"
+                },
+                {
+                    "description": "Huella DS1",
+                    "pos": {
+                        "x": 54.69,
+                        "y": 6.5
+                    },
+                    "uuid": "610285c0-3c10-483c-8143-8fe9d06d1bbc"
+                }
+            ],
+            "severity": "warning",
+            "type": "pth_inside_courtyard"
+        },
+        {
+            "description": "PTH inside courtyard",
+            "items": [
+                {
+                    "description": "Pad PTH 7 [/BTN_START] de U1",
+                    "pos": {
+                        "x": 63.39,
+                        "y": 29.89
+                    },
+                    "uuid": "8ad6d565-423a-409f-b538-5b829e4d4d88"
+                },
+                {
+                    "description": "Huella DS1",
+                    "pos": {
+                        "x": 54.69,
+                        "y": 6.5
+                    },
+                    "uuid": "610285c0-3c10-483c-8143-8fe9d06d1bbc"
+                }
+            ],
+            "severity": "warning",
+            "type": "pth_inside_courtyard"
+        },
+        {
+            "description": "PTH inside courtyard",
+            "items": [
+                {
+                    "description": "Pad PTH 8 [GND] de U1",
+                    "pos": {
+                        "x": 60.85,
+                        "y": 29.89
+                    },
+                    "uuid": "d6e36f4d-5d99-4fb0-b100-3d3e195d12c3"
+                },
+                {
+                    "description": "Huella DS1",
+                    "pos": {
+                        "x": 54.69,
+                        "y": 6.5
+                    },
+                    "uuid": "610285c0-3c10-483c-8143-8fe9d06d1bbc"
+                }
+            ],
+            "severity": "warning",
+            "type": "pth_inside_courtyard"
+        },
+        {
+            "description": "PTH inside courtyard",
+            "items": [
+                {
+                    "description": "Pad PTH 9 [/ADC_SDA] de U1",
+                    "pos": {
+                        "x": 58.31,
+                        "y": 29.89
+                    },
+                    "uuid": "9914e32b-26b3-4f69-94a0-cd91fc4e8cfd"
+                },
+                {
+                    "description": "Huella DS1",
+                    "pos": {
+                        "x": 54.69,
+                        "y": 6.5
+                    },
+                    "uuid": "610285c0-3c10-483c-8143-8fe9d06d1bbc"
+                }
+            ],
+            "severity": "warning",
+            "type": "pth_inside_courtyard"
+        },
+        {
+            "description": "PTH inside courtyard",
+            "items": [
+                {
+                    "description": "Pad PTH 10 [/ADC_SCL] de U1",
+                    "pos": {
+                        "x": 55.77,
+                        "y": 29.89
+                    },
+                    "uuid": "27186c8d-0ccb-4f5e-a8f3-d68b396ae097"
+                },
+                {
+                    "description": "Huella DS1",
+                    "pos": {
+                        "x": 54.69,
+                        "y": 6.5
+                    },
+                    "uuid": "610285c0-3c10-483c-8143-8fe9d06d1bbc"
+                }
+            ],
+            "severity": "warning",
+            "type": "pth_inside_courtyard"
+        },
+        {
+            "description": "PTH inside courtyard",
+            "items": [
+                {
+                    "description": "Pad PTH 11 [/BTN_HOME] de U1",
+                    "pos": {
+                        "x": 53.23,
+                        "y": 29.89
+                    },
+                    "uuid": "b3946478-f3c1-4b4e-a89d-84e4d1fd9a02"
+                },
+                {
+                    "description": "Huella DS1",
+                    "pos": {
+                        "x": 54.69,
+                        "y": 6.5
+                    },
+                    "uuid": "610285c0-3c10-483c-8143-8fe9d06d1bbc"
+                }
+            ],
+            "severity": "warning",
+            "type": "pth_inside_courtyard"
+        },
+        {
+            "description": "PTH inside courtyard",
+            "items": [
+                {
+                    "description": "Pad PTH 12 [/ADC_RDY] de U1",
+                    "pos": {
+                        "x": 50.69,
+                        "y": 29.89
+                    },
+                    "uuid": "84b28098-d849-4955-96a5-4d74669dc3ba"
+                },
+                {
+                    "description": "Huella DS1",
+                    "pos": {
+                        "x": 54.69,
+                        "y": 6.5
+                    },
+                    "uuid": "610285c0-3c10-483c-8143-8fe9d06d1bbc"
+                }
+            ],
+            "severity": "warning",
+            "type": "pth_inside_courtyard"
+        },
+        {
+            "description": "PTH inside courtyard",
+            "items": [
+                {
+                    "description": "Pad PTH 13 [GND] de U1",
+                    "pos": {
+                        "x": 48.15,
+                        "y": 29.89
+                    },
+                    "uuid": "cc822657-f9d4-4ab2-98dc-ded0afc55ef1"
+                },
+                {
+                    "description": "Huella DS1",
+                    "pos": {
+                        "x": 54.69,
+                        "y": 6.5
+                    },
+                    "uuid": "610285c0-3c10-483c-8143-8fe9d06d1bbc"
+                }
+            ],
+            "severity": "warning",
+            "type": "pth_inside_courtyard"
+        },
+        {
+            "description": "PTH inside courtyard",
+            "items": [
+                {
+                    "description": "Pad PTH 14 [/BTN_SELECT] de U1",
+                    "pos": {
+                        "x": 45.61,
+                        "y": 29.89
+                    },
+                    "uuid": "b5f16bfe-893e-4a1e-99ff-1bf6c26c1476"
+                },
+                {
+                    "description": "Huella DS1",
+                    "pos": {
+                        "x": 54.69,
+                        "y": 6.5
+                    },
+                    "uuid": "610285c0-3c10-483c-8143-8fe9d06d1bbc"
+                }
+            ],
+            "severity": "warning",
+            "type": "pth_inside_courtyard"
+        },
+        {
+            "description": "PTH inside courtyard",
+            "items": [
+                {
+                    "description": "Pad PTH 27 [/OLED_SCL] de U1",
+                    "pos": {
+                        "x": 45.61,
+                        "y": 12.11
+                    },
+                    "uuid": "93873187-4f73-48b1-8dd7-5dff1a5a3256"
+                },
+                {
+                    "description": "Huella DS1",
+                    "pos": {
+                        "x": 54.69,
+                        "y": 6.5
+                    },
+                    "uuid": "610285c0-3c10-483c-8143-8fe9d06d1bbc"
+                }
+            ],
+            "severity": "warning",
+            "type": "pth_inside_courtyard"
+        },
+        {
+            "description": "PTH inside courtyard",
+            "items": [
+                {
+                    "description": "Pad PTH 28 [GND] de U1",
+                    "pos": {
+                        "x": 48.15,
+                        "y": 12.11
+                    },
+                    "uuid": "6daef330-e059-4f24-ac81-359ea382d822"
+                },
+                {
+                    "description": "Huella DS1",
+                    "pos": {
+                        "x": 54.69,
+                        "y": 6.5
+                    },
+                    "uuid": "610285c0-3c10-483c-8143-8fe9d06d1bbc"
+                }
+            ],
+            "severity": "warning",
+            "type": "pth_inside_courtyard"
+        },
+        {
+            "description": "PTH inside courtyard",
+            "items": [
+                {
+                    "description": "Pad PTH 29 [unconnected-(U1-GP22-Pad29)] de U1",
+                    "pos": {
+                        "x": 50.69,
+                        "y": 12.11
+                    },
+                    "uuid": "a2566f00-b24f-45e9-b73c-12b165c60281"
+                },
+                {
+                    "description": "Huella DS1",
+                    "pos": {
+                        "x": 54.69,
+                        "y": 6.5
+                    },
+                    "uuid": "610285c0-3c10-483c-8143-8fe9d06d1bbc"
+                }
+            ],
+            "severity": "warning",
+            "type": "pth_inside_courtyard"
+        },
+        {
+            "description": "PTH inside courtyard",
+            "items": [
+                {
+                    "description": "Pad PTH 30 [unconnected-(U1-RUN-Pad30)] de U1",
+                    "pos": {
+                        "x": 53.23,
+                        "y": 12.11
+                    },
+                    "uuid": "da10b7b8-46b6-486d-9ff2-4d303cfd89b1"
+                },
+                {
+                    "description": "Huella DS1",
+                    "pos": {
+                        "x": 54.69,
+                        "y": 6.5
+                    },
+                    "uuid": "610285c0-3c10-483c-8143-8fe9d06d1bbc"
+                }
+            ],
+            "severity": "warning",
+            "type": "pth_inside_courtyard"
+        },
+        {
+            "description": "PTH inside courtyard",
+            "items": [
+                {
+                    "description": "Pad PTH 31 [unconnected-(U1-GP26-Pad31)] de U1",
+                    "pos": {
+                        "x": 55.77,
+                        "y": 12.11
+                    },
+                    "uuid": "c9a6c2f2-93d5-4c47-adf6-4d8f809aa41d"
+                },
+                {
+                    "description": "Huella DS1",
+                    "pos": {
+                        "x": 54.69,
+                        "y": 6.5
+                    },
+                    "uuid": "610285c0-3c10-483c-8143-8fe9d06d1bbc"
+                }
+            ],
+            "severity": "warning",
+            "type": "pth_inside_courtyard"
+        },
+        {
+            "description": "PTH inside courtyard",
+            "items": [
+                {
+                    "description": "Pad PTH 32 [unconnected-(U1-GP27-Pad32)] de U1",
+                    "pos": {
+                        "x": 58.31,
+                        "y": 12.11
+                    },
+                    "uuid": "790f0951-b342-4292-804a-4ee0947f5db7"
+                },
+                {
+                    "description": "Huella DS1",
+                    "pos": {
+                        "x": 54.69,
+                        "y": 6.5
+                    },
+                    "uuid": "610285c0-3c10-483c-8143-8fe9d06d1bbc"
+                }
+            ],
+            "severity": "warning",
+            "type": "pth_inside_courtyard"
+        },
+        {
+            "description": "PTH inside courtyard",
+            "items": [
+                {
+                    "description": "Pad PTH 33 [GND] de U1",
+                    "pos": {
+                        "x": 60.85,
+                        "y": 12.11
+                    },
+                    "uuid": "28dc9931-0556-44c5-9e1e-077b5983d401"
+                },
+                {
+                    "description": "Huella DS1",
+                    "pos": {
+                        "x": 54.69,
+                        "y": 6.5
+                    },
+                    "uuid": "610285c0-3c10-483c-8143-8fe9d06d1bbc"
+                }
+            ],
+            "severity": "warning",
+            "type": "pth_inside_courtyard"
+        },
+        {
+            "description": "PTH inside courtyard",
+            "items": [
+                {
+                    "description": "Pad PTH 34 [/BTN_RB] de U1",
+                    "pos": {
+                        "x": 63.39,
+                        "y": 12.11
+                    },
+                    "uuid": "1a04c4dc-d634-4b08-8e94-8f65ec24f71d"
+                },
+                {
+                    "description": "Huella DS1",
+                    "pos": {
+                        "x": 54.69,
+                        "y": 6.5
+                    },
+                    "uuid": "610285c0-3c10-483c-8143-8fe9d06d1bbc"
+                }
+            ],
+            "severity": "warning",
+            "type": "pth_inside_courtyard"
+        },
+        {
+            "description": "PTH inside courtyard",
+            "items": [
+                {
+                    "description": "Pad PTH 35 [unconnected-(U1-ADC_VREF-Pad35)] de U1",
+                    "pos": {
+                        "x": 65.93,
+                        "y": 12.11
+                    },
+                    "uuid": "751631f9-86a5-4d6c-badf-0703bb34c7b2"
+                },
+                {
+                    "description": "Huella DS1",
+                    "pos": {
+                        "x": 54.69,
+                        "y": 6.5
+                    },
+                    "uuid": "610285c0-3c10-483c-8143-8fe9d06d1bbc"
+                }
+            ],
+            "severity": "warning",
+            "type": "pth_inside_courtyard"
+        },
+        {
+            "description": "PTH inside courtyard",
+            "items": [
+                {
+                    "description": "Pad PTH 36 [+3V3] de U1",
+                    "pos": {
+                        "x": 68.47,
+                        "y": 12.11
+                    },
+                    "uuid": "8484f4af-5f16-4ab6-b037-595fca18be7a"
+                },
+                {
+                    "description": "Huella DS1",
+                    "pos": {
+                        "x": 54.69,
+                        "y": 6.5
+                    },
+                    "uuid": "610285c0-3c10-483c-8143-8fe9d06d1bbc"
+                }
+            ],
+            "severity": "warning",
+            "type": "pth_inside_courtyard"
+        },
+        {
+            "description": "PTH inside courtyard",
+            "items": [
+                {
+                    "description": "Pad PTH 37 [unconnected-(U1-3V3_EN-Pad37)] de U1",
+                    "pos": {
+                        "x": 71.01,
+                        "y": 12.11
+                    },
+                    "uuid": "c442056a-569f-4e1b-9851-cc00c934cfec"
+                },
+                {
+                    "description": "Huella DS1",
+                    "pos": {
+                        "x": 54.69,
+                        "y": 6.5
+                    },
+                    "uuid": "610285c0-3c10-483c-8143-8fe9d06d1bbc"
+                }
+            ],
+            "severity": "warning",
+            "type": "pth_inside_courtyard"
+        },
+        {
+            "description": "La huella 'OLED_SSD1306_0.96_I2C_25.3x26.1' no coincide con la copia en la biblioteca 'MANDO_PRO_THT'",
+            "items": [
+                {
+                    "description": "Huella DS1",
+                    "pos": {
+                        "x": 54.69,
+                        "y": 6.5
+                    },
+                    "uuid": "610285c0-3c10-483c-8143-8fe9d06d1bbc"
+                }
+            ],
+            "severity": "warning",
+            "type": "lib_footprint_mismatch"
+        },
+        {
+            "description": "La huella 'RP2350_Plus_THT' no coincide con la copia en la biblioteca 'MANDO_PRO_THT'",
+            "items": [
+                {
+                    "description": "Huella U1",
+                    "pos": {
+                        "x": 54.5,
+                        "y": 21.0
+                    },
+                    "uuid": "6c24f652-3dc3-4a32-93a5-0cacd8e2bf08"
+                }
+            ],
+            "severity": "warning",
+            "type": "lib_footprint_mismatch"
+        },
+        {
+            "description": "Silkscreen clipped by solder mask",
+            "items": [
+                {
+                    "description": "Texto PCB 'GND' en B.Silkscreen",
+                    "pos": {
+                        "x": 48.15,
+                        "y": 10.2
+                    },
+                    "uuid": "c848cf9c-9d01-4959-a0ae-0f105d6f075c"
+                },
+                {
+                    "description": "Pad NPTH de DS1",
+                    "pos": {
+                        "x": 48.15,
+                        "y": 7.6
+                    },
+                    "uuid": "1b36bdb7-8cda-4c67-9749-c332d8a64c85"
+                }
+            ],
+            "severity": "warning",
+            "type": "silk_over_copper"
+        },
+        {
+            "description": "Silkscreen clipped by solder mask",
+            "items": [
+                {
+                    "description": "Texto PCB 'GP26' en B.Silkscreen",
+                    "pos": {
+                        "x": 55.77,
+                        "y": 10.2
+                    },
+                    "uuid": "94806c0b-3dfe-42b3-9e1e-329010d94b86"
+                },
+                {
+                    "description": "Pad PTH 1 [GND] de DS1",
+                    "pos": {
+                        "x": 54.69,
+                        "y": 6.5
+                    },
+                    "uuid": "a8f6a7d8-d732-40f7-b1c3-5fe923bf6312"
+                }
+            ],
+            "severity": "warning",
+            "type": "silk_over_copper"
+        },
+        {
+            "description": "Silkscreen clipped by solder mask",
+            "items": [
+                {
+                    "description": "Texto PCB 'GP27' en B.Silkscreen",
+                    "pos": {
+                        "x": 58.31,
+                        "y": 10.2
+                    },
+                    "uuid": "037efe53-337d-4081-8ed7-ae7a33997de7"
+                },
+                {
+                    "description": "Pad PTH 2 [+3V3] de DS1",
+                    "pos": {
+                        "x": 57.23,
+                        "y": 6.5
+                    },
+                    "uuid": "cb19eaf9-3049-4f4c-aacc-d4c86446c743"
+                }
+            ],
+            "severity": "warning",
+            "type": "silk_over_copper"
+        },
+        {
+            "description": "Silkscreen clipped by solder mask",
+            "items": [
+                {
+                    "description": "Texto PCB 'AGND' en B.Silkscreen",
+                    "pos": {
+                        "x": 60.85,
+                        "y": 10.2
+                    },
+                    "uuid": "d2441a92-e04e-4025-8b55-309bb93ca9e2"
+                },
+                {
+                    "description": "Pad PTH 3 [/OLED_SCL] de DS1",
+                    "pos": {
+                        "x": 59.77,
+                        "y": 6.5
+                    },
+                    "uuid": "6508232d-beea-4695-9a23-eb4aeb7cbb9c"
+                }
+            ],
+            "severity": "warning",
+            "type": "silk_over_copper"
+        },
+        {
+            "description": "Silkscreen clipped by solder mask",
+            "items": [
+                {
+                    "description": "Texto PCB 'GP28' en B.Silkscreen",
+                    "pos": {
+                        "x": 63.39,
+                        "y": 10.2
+                    },
+                    "uuid": "efb0354e-1695-437c-b3f1-2e9f64262381"
+                },
+                {
+                    "description": "Pad PTH 4 [/OLED_SDA] de DS1",
+                    "pos": {
+                        "x": 62.31,
+                        "y": 6.5
+                    },
+                    "uuid": "7ebf4e20-e2ba-4fdb-ad58-d3e8210b3364"
+                }
+            ],
+            "severity": "warning",
+            "type": "silk_over_copper"
+        },
+        {
+            "description": "Silkscreen clipped by solder mask",
+            "items": [
+                {
+                    "description": "Texto PCB '3V3' en B.Silkscreen",
+                    "pos": {
+                        "x": 68.47,
+                        "y": 10.2
+                    },
+                    "uuid": "af6d2223-2088-458e-910a-d8ab4fb0b814"
+                },
+                {
+                    "description": "Pad NPTH de DS1",
+                    "pos": {
+                        "x": 68.85,
+                        "y": 7.6
+                    },
+                    "uuid": "9d18fca5-09c4-4696-88cd-205f3a9309b9"
+                }
+            ],
+            "severity": "warning",
+            "type": "silk_over_copper"
+        }
+    ]
+}
